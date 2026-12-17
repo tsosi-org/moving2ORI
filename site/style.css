@@ -1,0 +1,129 @@
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #257de0; /* Web of Science */
+  --series-2: #f47230; /* Scopus */
+  --series-3: #00b894; /* les deux */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+.viz-root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px 12px;
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+a { color: inherit; }
+
+.page-header h1 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 650; }
+
+.subtitle { margin: 0; max-width: 70ch; color: var(--text-secondary); line-height: 1.45; }
+
+.layout {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+}
+.map-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+#map { position: absolute; inset: 0; background: var(--surface-1); }
+.legend-row[hidden] { display: none; }
+
+.legend {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 500;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.legend-row { display: flex; align-items: center; gap: 8px; }
+.legend-sep { height: 1px; margin: 4px 0; background: var(--border); }
+
+.swatch {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.swatch.hollow { background: transparent; box-shadow: inset 0 0 0 2.5px var(--c); }
+.swatch.pale { background: color-mix(in srgb, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
+
+/* Points de la carte */
+.dot { display: block; width: 18px; height: 18px; border-radius: 50%; }
+.dot.full { background: var(--c); border: 2px solid var(--surface-1); }
+.dot.hollow { background: var(--surface-1); border: 3px solid var(--c); }
+.dot.pale { background: color-mix(in srgb, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
+
+/* Groupes de points */
+.cluster {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ring);
+  box-shadow: 0 0 0 2px var(--surface-1);
+}
+.cluster > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: 650 0.8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-footer { color: var(--text-secondary); font-size: 0.8rem; }
+.page-footer p { margin: 2px 0; }
+
+/* Popups Leaflet aux couleurs de la page */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.leaflet-popup-content { margin: 12px 14px; font: 0.9rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.leaflet-popup-content h2 { margin: 0 0 4px; font-size: 1rem; }
+.leaflet-popup-content p { margin: 2px 0; }
+.leaflet-popup-content .muted { color: var(--text-secondary); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--text-secondary); }
+.leaflet-control-attribution { font-size: 0.7rem; }
+
+@media (max-width: 800px) {
+  .viz-root { height: auto; min-height: 100%; padding: 14px; }
+  .layout { grid-template-rows: 70vh; }
+}
+
+/* Contrôles Leaflet aux couleurs de la page */
+.leaflet-bar a, .leaflet-control-attribution {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.leaflet-control-attribution a { color: var(--text-secondary); }

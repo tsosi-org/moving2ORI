@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving to Open Research Information</title>
+  <meta name="description" content="Map of institutions that have stopped paying for Web of Science (Clarivate) or Scopus (Elsevier).">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="page-header">
+      <div>
+        <h1>Moving to Open Research Information</h1>
+        <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="Map of institutions"></div>
+        <div class="legend" aria-label="Legend">
+          <div class="legend-row" data-base="WoS"><span class="swatch" style="--c: var(--series-1)"></span>Web of Science</div>
+          <div class="legend-row" data-base="Scopus"><span class="swatch" style="--c: var(--series-2)"></span>Scopus</div>
+          <div class="legend-row" data-base="WoS+Scopus"><span class="swatch" style="--c: var(--series-3)"></span>Web of Science + Scopus</div>
+          <div class="legend-sep"></div>
+          <div class="legend-row"><span class="swatch" style="--c: var(--text-secondary)"></span>Access ended</div>
+          <div class="legend-row"><span class="swatch hollow" style="--c: var(--text-secondary)"></span>Cancellation announced</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">Data</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" aria-label="Data license: CC0 1.0">CC0 1.0</a>) -
+        <a href="https://gricad-gitlab.univ-grenoble-alpes.fr/lefeuvrb/moving2ori" target="_blank" rel="noopener">Source code</a> (<a href="https://gricad-gitlab.univ-grenoble-alpes.fr/lefeuvrb/moving2ori/-/blob/main/LICENSE" target="_blank" rel="noopener" aria-label="Source code license: CC0 1.0">CC0 1.0</a>)<span id="contrib-wrap" hidden> -
+        Is an institution missing? <a id="contrib" href="#" target="_blank" rel="noopener">Add an institution</a></span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
