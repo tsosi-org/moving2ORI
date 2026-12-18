@@ -14,22 +14,24 @@
     <header class="page-header">
       <div>
         <h1>Moving to Open Research Information</h1>
-        <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="subtitle">A map of universities, research organisations and funders that have ended, or announced the end of, their Web of Science or Scopus subscription in favour of open alternatives.</p>
       </div>
     </header>
+
+    <p id="adoption" class="adoption" hidden></p>
+
+    <ul class="logos" id="logos" aria-label="Institutions moving to open research information. Select one to see it on the map." hidden></ul>
 
     <main class="layout">
       <div class="map-wrap">
         <div id="map" role="region" aria-label="Map of institutions"></div>
         <div class="legend" aria-label="Legend">
-          <div class="legend-row" data-base="WoS"><span class="swatch" style="--c: var(--series-1)"></span>Web of Science</div>
-          <div class="legend-row" data-base="Scopus"><span class="swatch" style="--c: var(--series-2)"></span>Scopus</div>
-          <div class="legend-row" data-base="WoS+Scopus"><span class="swatch" style="--c: var(--series-3)"></span>Web of Science + Scopus</div>
-          <div class="legend-sep"></div>
-          <div class="legend-row"><span class="swatch" style="--c: var(--text-secondary)"></span>Access ended</div>
-          <div class="legend-row"><span class="swatch hollow" style="--c: var(--text-secondary)"></span>Cancellation announced</div>
+          <div class="legend-row" data-database="WoS"><span class="swatch" style="--c: var(--series-1)"></span>Web of Science</div>
+          <div class="legend-row" data-database="Scopus"><span class="swatch" style="--c: var(--series-2)"></span>Scopus</div>
+          <div class="legend-row" data-database="WoS+Scopus"><span class="swatch" style="--c: var(--series-3)"></span>Web of Science + Scopus</div>
         </div>
       </div>
+      <aside class="card" id="card" aria-live="polite"></aside>
     </main>
 
     <footer class="page-footer">

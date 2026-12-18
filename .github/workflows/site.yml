@@ -1,15 +1,15 @@
 name: Site
-run-name: ${{ github.event_name == 'push' && 'Site' || 'Données' }}
+run-name: ${{ github.event_name == 'push' && 'Site' || 'Data' }}
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *"  # tous les jours à 4 h 17 UTC
+    - cron: "17 4 * * *"  # every day at 4:17 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write  # commit des données
+  contents: write  # commit the data
   pages: write
   id-token: write
 
@@ -26,18 +26,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main  # dernière version, même si le job a attendu
+          ref: main  # latest version, even if the job had to wait
 
-      - name: Mettre à jour les données depuis Grist
+      - name: Update the data from Grist
         if: github.event_name != 'push'
         run: |
-          python3 scripts/maj_donnees.py
-          git add site/etablissements.json
+          python3 scripts/data_update.py
+          git add site/institutions.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Mise à jour des données depuis Grist"
-            # Un push fait avec GITHUB_TOKEN ne déclenche pas de workflow : les étapes suivantes publient
+            git commit -m "Update data from Grist"
+            # A push made with GITHUB_TOKEN does not trigger a workflow: the following steps publish
             git push origin HEAD:main
           fi
 

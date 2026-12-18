@@ -7,14 +7,17 @@
   --border: rgba(11, 11, 11, 0.10);
   --series-1: #257de0; /* Web of Science */
   --series-2: #f47230; /* Scopus */
-  --series-3: #00b894; /* les deux */
+  --series-3: #00b894; /* both */
+  --ext-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { background: #f9f9f9; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 
 .viz-root {
-  height: 100dvh;
+  min-height: 100dvh;
+  max-width: 1240px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -25,15 +28,52 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 
 a { color: inherit; }
 
-.page-header h1 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 650; }
+.page-header { text-align: center; }
+.page-header h1 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 650; }
 
-.subtitle { margin: 0; max-width: 70ch; color: var(--text-secondary); line-height: 1.45; }
+.subtitle { margin: 0 auto; max-width: 70ch; color: var(--text-secondary); line-height: 1.45; }
+.adoption { margin: 8px 0 0; font-size: 1.15rem; font-weight: 600; text-align: left; }
+.adoption[hidden] { display: none; }
+
+
+/* Logos: one fixed-size tile per institution */
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 0;
+  list-style: none;
+}
+.logos[hidden] { display: none; }
+.logos button {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 76px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff; /* white background: logos are designed for light backgrounds */
+  color: var(--text-secondary);
+  font: 0.75rem/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.logos button { transition: filter 0.15s, opacity 0.15s, box-shadow 0.15s, border-color 0.15s; }
+/* Selection: the other logos turn grey, the chosen one keeps its colours */
+.logos.has-selection button:not(.selected) { filter: grayscale(1); opacity: 0.55; }
+.logos button.selected { border-color: var(--text-secondary); }
+.logos button:hover, .logos button:focus-visible { border-color: var(--text-secondary); outline: none; }
+.logos img { display: block; max-width: 116px; max-height: 52px; width: auto; height: auto; object-fit: contain; }
+.logos span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: center; }
 
 .layout {
   flex: 1;
   display: grid;
-  gap: 10px;
-  min-height: 0;
+  grid-template-columns: 1fr 1fr; /* the map takes half of the page, the card the other half */
+  gap: 16px;
+  min-height: 440px; /* the map keeps a decent height, the page scrolls if needed */
 }
 .map-wrap {
   position: relative;
@@ -43,6 +83,42 @@ a { color: inherit; }
   overflow: hidden;
 }
 #map { position: absolute; inset: 0; background: var(--surface-1); }
+/* Card of the selected institution */
+.card {
+  display: flex;
+  flex-direction: column;
+  order: -1; /* card on the left, map on the right */
+  min-width: 0;
+  padding: 22px 26px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  line-height: 1.5;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.card-logo { display: block; align-self: flex-start; max-width: 180px; max-height: 70px; margin-bottom: 16px; object-fit: contain; }
+.card-text { margin: 0 0 12px; font-size: 1.05rem; }
+.card-links { margin-top: 18px; }
+/* Discreet TSOSI link, pinned at the bottom of the card */
+.card-footer { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-secondary); }
+.card-footer a::after { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.35em; background: currentColor; -webkit-mask: var(--ext-icon) center / contain no-repeat; mask: var(--ext-icon) center / contain no-repeat; }
+.card-links p { margin: 4px 0; }
+.card-links p::before { content: "\00bb\00a0"; color: var(--text-secondary); }
+/* Small "external link" icon after each link of the card */
+.card-links a::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.35em;
+  background: currentColor;
+  -webkit-mask: var(--ext-icon) center / contain no-repeat;
+  mask: var(--ext-icon) center / contain no-repeat;
+}
+.card-empty { margin: 0; color: var(--text-secondary); }
+/* Selected point: bigger, with a white edge then a thick dark ring */
+.dot.selected { transform: scale(1.6); box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px var(--text-primary); }
 .legend-row[hidden] { display: none; }
 
 .legend {
@@ -59,7 +135,6 @@ a { color: inherit; }
   line-height: 1.6;
 }
 .legend-row { display: flex; align-items: center; gap: 8px; }
-.legend-sep { height: 1px; margin: 4px 0; background: var(--border); }
 
 .swatch {
   flex: none;
@@ -69,16 +144,12 @@ a { color: inherit; }
   border-radius: 50%;
   background: var(--c);
 }
-.swatch.hollow { background: transparent; box-shadow: inset 0 0 0 2.5px var(--c); }
-.swatch.pale { background: color-mix(in srgb, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
 
-/* Points de la carte */
+/* Map points */
 .dot { display: block; width: 18px; height: 18px; border-radius: 50%; }
-.dot.full { background: var(--c); border: 2px solid var(--surface-1); }
-.dot.hollow { background: var(--surface-1); border: 3px solid var(--c); }
-.dot.pale { background: color-mix(in srgb, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
+.dot { background: var(--c); border: 2px solid var(--surface-1); }
 
-/* Groupes de points */
+/* Point clusters */
 .cluster {
   display: grid;
   place-items: center;
@@ -102,7 +173,7 @@ a { color: inherit; }
 .page-footer { color: var(--text-secondary); font-size: 0.8rem; }
 .page-footer p { margin: 2px 0; }
 
-/* Popups Leaflet aux couleurs de la page */
+/* Leaflet popups in the page colours */
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--surface-1);
   color: var(--text-primary);
@@ -117,10 +188,11 @@ a { color: inherit; }
 
 @media (max-width: 800px) {
   .viz-root { height: auto; min-height: 100%; padding: 14px; }
-  .layout { grid-template-rows: 70vh; }
+  .layout { grid-template-columns: 1fr; grid-template-rows: 70vh auto; }
+  .card { order: 0; } /* on small screens: map first, card below */
 }
 
-/* Contrôles Leaflet aux couleurs de la page */
+/* Leaflet controls in the page colours */
 .leaflet-bar a, .leaflet-control-attribution {
   background: var(--surface-1);
   color: var(--text-primary);
