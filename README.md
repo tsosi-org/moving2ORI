@@ -4,7 +4,7 @@ This project highlights institutions around the world that made the choice to us
 
 The map shows universities, research organisations and funders that have ended, or announced the end of, their Web of Science or Scopus subscription.
 
-**[See the map](https://moving2ori-92600a.gricad-pages.univ-grenoble-alpes.fr/)**
+**[See the map](https://tsosi-org.github.io/moving2ORI/)**
 
 ## Data
 

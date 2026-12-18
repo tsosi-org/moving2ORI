@@ -1,0 +1,49 @@
+name: Site
+run-name: ${{ github.event_name == 'push' && 'Site' || 'Données' }}
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"  # tous les jours à 4 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commit des données
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+
+jobs:
+  site:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main  # dernière version, même si le job a attendu
+
+      - name: Mettre à jour les données depuis Grist
+        if: github.event_name != 'push'
+        run: |
+          python3 scripts/maj_donnees.py
+          git add site/etablissements.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Mise à jour des données depuis Grist"
+            # Un push fait avec GITHUB_TOKEN ne déclenche pas de workflow : les étapes suivantes publient
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
