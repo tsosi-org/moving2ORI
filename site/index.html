@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,6 +35,12 @@
       </select>
       <a class="add-button" id="add-institution" href="https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7" target="_blank" rel="noopener"><strong>Is your institution missing?</strong><span>Add it with this form</span></a>
     </div>
+
+    <section class="timeline" id="timeline" role="img" aria-label="Timeline of the dates when institutions end their subscription. A bigger point means more institutions on the same date.">
+      <div class="tl-track" id="tl-track"><div class="tl-line"></div></div>
+      <div class="tl-axis" id="tl-axis"></div>
+      <div class="tl-pop" id="tl-pop" hidden></div>
+    </section>
 
     <main class="layout">
       <div class="map-wrap">

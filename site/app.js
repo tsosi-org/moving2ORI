@@ -181,6 +181,7 @@ function selectInstitution(key) {
   const previous = selectedKey;
   selectedKey = key;
   $("institution-select").value = key ?? ""; // the drop-down (small screens) follows the selection
+  updateTimeline(key);
   const ul = $("logos"); // logo grid (large screens)
   ul.classList.toggle("has-selection", key !== null);
   ul.querySelectorAll("button").forEach((b) => {
@@ -199,6 +200,158 @@ function selectInstitution(key) {
     }
   }
 }
+
+// Timeline: starts two years before the earliest date of the data and ends in 2030.
+// One point per date; the more institutions share this date, the bigger the point.
+const TL = { start: Date.UTC(2018, 0, 1), end: Date.UTC(2031, 0, 1) };
+const tlPercent = (iso) => ((Date.parse(iso) - TL.start) / (TL.end - TL.start)) * 100;
+
+function setupTimeline(list) {
+  const track = $("tl-track");
+  const axis = $("tl-axis");
+  const perDate = new Map(); // date -> Set of institution keys
+  for (const u of list) {
+    for (const d of u.departures) {
+      if (!d.access_end_date) continue; // undated: no point
+      if (!perDate.has(d.access_end_date)) perDate.set(d.access_end_date, new Set());
+      perDate.get(d.access_end_date).add(keyOf(u));
+    }
+  }
+  const firstYear = Math.min(...[...perDate.keys()].map((date) => Number(date.slice(0, 4))), 2030);
+  const startYear = firstYear - 2;
+  TL.start = Date.UTC(startYear, 0, 1);
+
+  // Year labels below the line: every 3 years
+  for (let year = startYear + 3; year <= 2030; year += 3) { // the first year is not labelled
+    const label = document.createElement("span");
+    label.className = "tl-year";
+    label.style.left = `${tlPercent(`${year}-01-01`)}%`;
+    label.textContent = year;
+    axis.append(label);
+    const mark = document.createElement("span"); // the year mark crosses the line
+    mark.className = "tl-yeartick";
+    mark.style.left = label.style.left;
+    track.append(mark);
+  }
+
+  for (const [date, keys] of perDate) {
+    if (!(Date.parse(date) >= TL.start && Date.parse(date) < TL.end)) continue;
+    const dot = document.createElement("span");
+    dot.className = "tl-dot";
+    const size = Math.round(8 * Math.sqrt(keys.size)); // the area follows the number of institutions
+    dot.style.setProperty("--d", `${size}px`);
+    dot.style.left = `${tlPercent(date)}%`;
+    dot.style.zIndex = String(100 - size); // small points stay reachable on top of big ones
+    dot.dataset.date = date;
+    dot.dataset.keys = [...keys].join(" ");
+    dot.addEventListener("mouseenter", () => showTimelinePop(dot));
+    dot.addEventListener("mouseleave", scheduleHidePop);
+    dot.addEventListener("click", () => showTimelinePop(dot)); // touch screens
+    track.append(dot);
+  }
+  drawTimelineArrows();
+}
+
+// Small white arrows spread along the line, never on a point or a year mark
+function drawTimelineArrows() {
+  const track = $("tl-track");
+  track.querySelectorAll(".tl-arrow").forEach((n) => n.remove());
+  const width = track.clientWidth;
+  if (!width) return;
+  const blocked = [...track.querySelectorAll(".tl-dot")].map((d) => [d.offsetLeft, parseFloat(d.style.getPropertyValue("--d")) / 2 + 9]);
+  track.querySelectorAll(".tl-yeartick").forEach((t) => blocked.push([t.offsetLeft, 8]));
+  let seed = 7; // fixed seed: the same random spacing at every redraw
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, x = 16 + rand() * 40; x < width - 12; i++, x += 40 + rand() * 60) { // ~60% fewer arrows, uneven gaps
+    if (blocked.some(([cx, r]) => Math.abs(x - cx) < r)) continue;
+    const a = document.createElement("span");
+    a.className = "tl-arrow";
+    a.style.left = `${x}px`;
+    a.style.transform = `rotate(${[-34, 22, -12, 38, -26, 10][i % 6]}deg)`;
+    track.append(a);
+  }
+}
+
+// Light window above a point: the institutions of this date; a click on a name selects it
+let popTimer = null;
+function hideTimelinePop() {
+  clearTimeout(popTimer);
+  $("tl-pop").hidden = true;
+}
+function scheduleHidePop() {
+  clearTimeout(popTimer);
+  popTimer = setTimeout(hideTimelinePop, 250);
+}
+function showTimelinePop(dot) {
+  clearTimeout(popTimer);
+  const pop = $("tl-pop");
+  const keys = dot.dataset.keys.split(" ");
+  const names = keys.map((k) => ({ key: k, name: institutions.get(k)?.name ?? k })).sort((a, b) => a.name.localeCompare(b.name));
+  pop.replaceChildren();
+  const box = document.createElement("div");
+  box.className = "tl-pop-box";
+  const head = document.createElement("p");
+  head.textContent = `${dot.dataset.date.slice(0, 7)} \u00b7 ${keys.length} institution${keys.length > 1 ? "s" : ""}`;
+  box.append(head);
+  for (const { key, name } of names) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    if (key === selectedKey) button.classList.add("current");
+    button.addEventListener("click", () => {
+      hideTimelinePop();
+      showOnMap(key);
+    });
+    box.append(button);
+  }
+  pop.append(box);
+  pop.hidden = false;
+  // above the point, kept inside the window
+  const root = $("timeline").getBoundingClientRect();
+  const rect = dot.getBoundingClientRect();
+  const half = pop.offsetWidth / 2;
+  const center = Math.min(Math.max(rect.left + rect.width / 2, half + 8), window.innerWidth - half - 8);
+  pop.style.left = `${center - root.left}px`;
+  pop.style.top = `${rect.top - root.top}px`;
+}
+
+// Selected institution: its points are circled and its date (YYYY-MM) appears below the line
+function updateTimeline(key) {
+  const root = $("timeline");
+  const axis = $("tl-axis");
+  root.classList.toggle("has-selection", key !== null);
+  const dates = new Set();
+  root.querySelectorAll(".tl-dot").forEach((dot) => {
+    const on = key !== null && dot.dataset.keys.split(" ").includes(key);
+    dot.classList.toggle("selected", on);
+    if (on) dates.add(dot.dataset.date);
+  });
+  axis.querySelectorAll(".tl-date").forEach((el) => el.remove());
+  const width = axis.clientWidth;
+  const xs = [];
+  let previous = -Infinity;
+  let stacked = false;
+  for (const date of [...dates].sort()) {
+    const px = (tlPercent(date) / 100) * width;
+    const label = document.createElement("span");
+    label.className = "tl-date";
+    if (px - previous < 70) { // two labels would overlap: the second goes on a lower row
+      label.classList.add("row2");
+      stacked = true;
+    } else previous = px;
+    label.style.left = `${tlPercent(date)}%`;
+    label.textContent = date.slice(0, 7);
+    axis.append(label);
+    xs.push(px);
+  }
+  axis.classList.toggle("two-rows", stacked);
+  // hide the year labels that would collide with a date label
+  axis.querySelectorAll(".tl-year").forEach((el) => {
+    const px = (parseFloat(el.style.left) / 100) * width;
+    el.classList.toggle("is-hidden", xs.some((d) => Math.abs(d - px) < 38));
+  });
+}
+window.addEventListener("resize", () => { drawTimelineArrows(); updateTimeline(selectedKey); });
 
 // Random order (Fisher-Yates)
 function shuffled(array) {
@@ -325,15 +478,21 @@ async function init() {
   }
   setupLogos(list);
   setupPicker(list);
+  setupTimeline(list);
+  $("tl-pop").addEventListener("mouseenter", () => clearTimeout(popTimer));
+  $("tl-pop").addEventListener("mouseleave", scheduleHidePop);
   placeAddButton();
   SMALL_SCREEN.addEventListener("change", placeAddButton);
   countUp($("adoption-count"), list.length);
   $("card").innerHTML = EMPTY_CARD;
   map.on("click", () => selectInstitution(null)); // click on an empty area: deselect
   // A click anywhere else on the page (not on the list, a map point, the card or a link) also deselects
+  const popPart = ".tl-dot, .tl-pop";
   document.addEventListener("click", (e) => {
+    if (!$("tl-pop").hidden && !e.composedPath().some((n) => n.nodeType === 1 && n.matches(popPart))) hideTimelinePop();
     if (selectedKey === null) return;
-    if (e.target.closest(".logos button, select, .leaflet-marker-icon, .leaflet-control, .card, a")) return;
+    // composedPath: the clicked element may already be replaced (a marker redraws its icon when selected)
+    if (e.composedPath().some((n) => n.nodeType === 1 && n.matches(".tl-dot, .tl-pop, .logos button, select, .leaflet-marker-icon, .leaflet-control, .card, a"))) return;
     selectInstitution(null);
   });
 
