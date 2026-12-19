@@ -5,371 +5,441 @@
   {
    "name": "Sorbonne Université",
    "country": "FR",
-   "database": "WoS",
-   "access_end_date": "2024-01-01",
-   "source_url": "https://www.sorbonne-universite.fr/actualites/sorbonne-universite-se-desabonne-du-web-science",
-   "replacement": [
-    "OpenAlex"
-   ],
    "ror": "https://ror.org/02en5vm52",
    "lat": 48.85341,
    "lon": 2.3488,
    "logo": "https://tsosi.org/media/3ebfd829-d587-446c-acee-b995e7876039/logo/Logo_of_Sorbonne_University.svg",
-   "tsosi": "https://tsosi.org/entities/T686084"
+   "tsosi": "https://tsosi.org/entities/T686084",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2024-01-01",
+     "source_url": "https://www.sorbonne-universite.fr/actualites/sorbonne-universite-se-desabonne-du-web-science",
+     "replacement": [
+      "OpenAlex"
+     ]
+    }
+   ]
   },
   {
    "name": "Nantes Université",
    "country": "FR",
-   "database": "WoS",
-   "access_end_date": "2025-01-01",
-   "source_url": "https://www.univ-nantes.fr/recherche-et-innovation/science-ouverte-et-publications/des-desabonnements-pour-mieux-soutenir-la-science-ouverte",
-   "replacement": [
-    "OpenAlex",
-    "Scopus"
-   ],
    "ror": "https://ror.org/03gnr7b55",
    "lat": 47.21725,
    "lon": -1.55336,
    "logo": "https://tsosi.org/media/137a2297-298c-4064-a9b8-262ffecf776c/logo/Logotype_Nantes-U_noir-72dpi.png",
-   "tsosi": "https://tsosi.org/entities/T848046"
+   "tsosi": "https://tsosi.org/entities/T848046",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2025-01-01",
+     "source_url": "https://www.univ-nantes.fr/recherche-et-innovation/science-ouverte-et-publications/des-desabonnements-pour-mieux-soutenir-la-science-ouverte",
+     "replacement": [
+      "OpenAlex",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "Université de Lorraine",
    "country": "FR",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://factuel.univ-lorraine.fr/article/luniversite-de-lorraine-ne-renouvellera-pas-son-abonnement-a-web-of-science-en-2027/",
-   "replacement": [
-    "OpenAlex"
-   ],
    "ror": "https://ror.org/04vfs2w97",
    "lat": 48.68439,
    "lon": 6.18496,
    "logo": "https://tsosi.org/media/e2fd9f79-cdf1-4a3f-88e2-8a664d206236/logo/Logo-universite-de-lorraine.svg",
-   "tsosi": "https://tsosi.org/entities/T471588"
+   "tsosi": "https://tsosi.org/entities/T471588",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://factuel.univ-lorraine.fr/article/luniversite-de-lorraine-ne-renouvellera-pas-son-abonnement-a-web-of-science-en-2027/",
+     "replacement": [
+      "OpenAlex"
+     ]
+    }
+   ]
   },
   {
    "name": "Utrecht University",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://www.uu.nl/en/news/reminder-access-to-web-of-science-will-end-on-1-january-2026",
-   "replacement": [
-    "OpenAlex",
-    "Lens",
-    "Google Scholar",
-    "Scopus"
-   ],
    "ror": "https://ror.org/04pp8hn57",
    "lat": 52.09083,
    "lon": 5.12222,
    "logo": "https://tsosi.org/media/573501a6-90bb-489b-9f1a-de0b720afbf5/logo/Utrecht-univesrsity-logo.svg",
-   "tsosi": "https://tsosi.org/entities/T805880"
+   "tsosi": "https://tsosi.org/entities/T805880",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://www.uu.nl/en/news/reminder-access-to-web-of-science-will-end-on-1-january-2026",
+     "replacement": [
+      "OpenAlex",
+      "Lens",
+      "Google Scholar",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "Vrije Universiteit Amsterdam",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://vu.nl/en/employee/university-library/termination-of-access-to-web-of-science-as-of-january-1-2026",
-   "replacement": [
-    "OpenAlex",
-    "OpenAIRE",
-    "Scopus"
-   ],
    "ror": "https://ror.org/008xxew50",
    "lat": 52.37403,
    "lon": 4.88969,
    "logo": "https://tsosi.org/media/953eca7a-b019-4d09-a159-97f4835a2cac/logo/Maagd_in_de_tuin.gif",
-   "tsosi": "https://tsosi.org/entities/T796146"
+   "tsosi": "https://tsosi.org/entities/T796146",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://vu.nl/en/employee/university-library/termination-of-access-to-web-of-science-as-of-january-1-2026",
+     "replacement": [
+      "OpenAlex",
+      "OpenAIRE",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "University of Twente",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://www.utwente.nl/en/lisa-library-news/2025/11/622976/web-of-science-licence-will-end-on-31-december-2025",
-   "replacement": [
-    "Scopus"
-   ],
    "ror": "https://ror.org/006hf6230",
    "lat": 52.21833,
    "lon": 6.89583,
    "logo": "https://tsosi.org/media/0904794e-bca0-4c47-bc53-efac6b6202b9/logo/UT_Logo_Black_NL_lustrum.png",
-   "tsosi": "https://tsosi.org/entities/T439282"
+   "tsosi": "https://tsosi.org/entities/T439282",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://www.utwente.nl/en/lisa-library-news/2025/11/622976/web-of-science-licence-will-end-on-31-december-2025",
+     "replacement": [
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "Delft University of Technology",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://library4research.tudl.tudelft.nl/2025/11/10/alternatives-to-web-of-science-and-related-databases",
-   "replacement": [
-    "OpenAlex",
-    "Lens",
-    "Dimensions",
-    "Google Scholar",
-    "Scopus"
-   ],
    "ror": "https://ror.org/02e2c7k09",
    "lat": 52.00667,
    "lon": 4.35556,
    "logo": "https://tsosi.org/media/47f09562-289f-46e8-bb56-c281dbe4685a/logo/Zegel_Technische_Universiteit_Delft.svg",
-   "tsosi": "https://tsosi.org/entities/T982330"
+   "tsosi": "https://tsosi.org/entities/T982330",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://library4research.tudl.tudelft.nl/2025/11/10/alternatives-to-web-of-science-and-related-databases",
+     "replacement": [
+      "OpenAlex",
+      "Lens",
+      "Dimensions",
+      "Google Scholar",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "University of Groningen",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://www.rug.nl/library/news/20260420-end-web-of-science?lang=en",
-   "replacement": [
-    "OpenAlex",
-    "Lens",
-    "Scopus"
-   ],
    "ror": "https://ror.org/012p63287",
    "lat": 53.21917,
    "lon": 6.56667,
    "logo": "https://tsosi.org/media/a6b5c450-be6b-4597-8294-ae44df6083ac/logo/Logo_of_the_University_of_Groningen.svg",
-   "tsosi": "https://tsosi.org/entities/T277961"
+   "tsosi": "https://tsosi.org/entities/T277961",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://www.rug.nl/library/news/20260420-end-web-of-science?lang=en",
+     "replacement": [
+      "OpenAlex",
+      "Lens",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "Maastricht University",
    "country": "NL",
-   "database": "Scopus",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://library.maastrichtuniversity.nl/news/investing-in-open-research-information-openalex-partnership-and-end-of-scopus-license/",
-   "replacement": [
-    "OpenAlex"
-   ],
    "ror": "https://ror.org/02jz4aj89",
    "lat": 50.84833,
    "lon": 5.68889,
    "logo": "https://tsosi.org/media/86b1a9cf-887a-4e90-bba0-49907e499228/logo/Maastricht_University_logo_2017_new_version.svg",
-   "tsosi": "https://tsosi.org/entities/T788484"
+   "tsosi": "https://tsosi.org/entities/T788484",
+   "departures": [
+    {
+     "database": "Scopus",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://library.maastrichtuniversity.nl/news/investing-in-open-research-information-openalex-partnership-and-end-of-scopus-license/",
+     "replacement": [
+      "OpenAlex"
+     ]
+    }
+   ]
   },
   {
    "name": "University of Antwerp",
    "country": "BE",
-   "database": "Scopus",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://www.uantwerpen.be/en/library/about-us/news/",
-   "replacement": [
-    "OpenAlex",
-    "Web of Science"
-   ],
    "ror": "https://ror.org/008x57b05",
    "lat": 51.22047,
    "lon": 4.40026,
    "logo": "https://tsosi.org/media/516a053d-e689-44d2-b6cc-d038deb3ff3a/logo/Universiteit_Antwerpen_nieuw_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T446442"
+   "tsosi": "https://tsosi.org/entities/T446442",
+   "departures": [
+    {
+     "database": "Scopus",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://www.uantwerpen.be/en/library/about-us/news/",
+     "replacement": [
+      "OpenAlex",
+      "Web of Science"
+     ]
+    }
+   ]
   },
   {
    "name": "University of Jyväskylä",
    "country": "FI",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://www.jyu.fi/en/news/the-subscription-to-the-web-of-science-database-will-end-on-january-1-2026",
-   "replacement": [
-    "Dimensions",
-    "Scopus"
-   ],
    "ror": "https://ror.org/05n3dz165",
    "lat": 62.24147,
    "lon": 25.72088,
    "logo": null,
-   "tsosi": "https://tsosi.org/entities/T892516"
+   "tsosi": "https://tsosi.org/entities/T892516",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://www.jyu.fi/en/news/the-subscription-to-the-web-of-science-database-will-end-on-january-1-2026",
+     "replacement": [
+      "Dimensions",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "Technical University of Munich",
    "country": "DE",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://www.ub.tum.de/en/news/tum-discontinues-web-of-science-licence",
-   "replacement": [
-    "OpenAlex",
-    "Google Scholar",
-    "Scopus"
-   ],
    "ror": "https://ror.org/02kkvpp62",
    "lat": 48.13743,
    "lon": 11.57549,
    "logo": "https://tsosi.org/media/0d3c3125-8870-4caa-bdc8-8f07265296d3/logo/TU_Muenchen_Logo.svg",
-   "tsosi": "https://tsosi.org/entities/T533743"
+   "tsosi": "https://tsosi.org/entities/T533743",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://www.ub.tum.de/en/news/tum-discontinues-web-of-science-licence",
+     "replacement": [
+      "OpenAlex",
+      "Google Scholar",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "University of Lausanne",
    "country": "CH",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://wiki.unil.ch/recherche/books/faq-fr/page/web-of-science",
-   "replacement": [
-    "OpenAlex",
-    "Consensus"
-   ],
    "ror": "https://ror.org/019whta54",
    "lat": 46.516,
    "lon": 6.63282,
    "logo": "https://tsosi.org/media/ed648209-989e-4afe-a8cd-148f64be6486/logo/Logo-universit%C3%A9-lausanne-2025.jpg",
-   "tsosi": "https://tsosi.org/entities/T898775"
+   "tsosi": "https://tsosi.org/entities/T898775",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://wiki.unil.ch/recherche/books/faq-fr/page/web-of-science",
+     "replacement": [
+      "OpenAlex",
+      "Consensus"
+     ]
+    }
+   ]
   },
   {
    "name": "Heriot-Watt University",
    "country": "GB",
-   "database": "WoS",
-   "access_end_date": "2026-09-30",
-   "source_url": "https://isguides.hw.ac.uk/az/web-of-science-previously-called-web-of-knowledge",
-   "replacement": [],
    "ror": "https://ror.org/04mghma93",
    "lat": 55.95206,
    "lon": -3.19648,
-   "logo": null
+   "logo": null,
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-09-30",
+     "source_url": "https://isguides.hw.ac.uk/az/web-of-science-previously-called-web-of-knowledge",
+     "replacement": []
+    }
+   ]
   },
   {
    "name": "Toronto Metropolitan University",
    "country": "CA",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://library.torontomu.ca/blog/2026/09/announcement-web-of-science-subscription-discontinued/",
-   "replacement": [
-    "OpenAlex",
-    "Scopus"
-   ],
    "ror": "https://ror.org/05g13zd79",
    "lat": 43.70643,
    "lon": -79.39864,
    "logo": "https://tsosi.org/media/77141e1a-80e4-4cf7-8193-b44cb2007125/logo/TMU_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T459573"
+   "tsosi": "https://tsosi.org/entities/T459573",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://library.torontomu.ca/blog/2026/09/announcement-web-of-science-subscription-discontinued/",
+     "replacement": [
+      "OpenAlex",
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "West Virginia University",
    "country": "US",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://library.wvu.edu/collections/2025/10/07/wvu-libraries-to-transition-to-scopus-on-january-1-2026-frequently-asked-questions",
-   "replacement": [
-    "Scopus"
-   ],
    "ror": "https://ror.org/011vxgd24",
    "lat": 39.62953,
    "lon": -79.9559,
    "logo": "https://tsosi.org/media/8507671c-2731-4cf0-b899-eec74b6e52ea/logo/West_Virginia_University_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T567249"
+   "tsosi": "https://tsosi.org/entities/T567249",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://library.wvu.edu/collections/2025/10/07/wvu-libraries-to-transition-to-scopus-on-january-1-2026-frequently-asked-questions",
+     "replacement": [
+      "Scopus"
+     ]
+    }
+   ]
   },
   {
    "name": "University at Buffalo",
    "country": "US",
-   "database": "Scopus",
-   "access_end_date": "2018-03-01",
-   "source_url": "https://library.buffalo.edu/news/stories/2018/02/scopus-cancellation.html",
-   "replacement": [
-    "Web of Science"
-   ],
    "ror": "https://ror.org/01y64my43",
    "lat": 42.88645,
    "lon": -78.87837,
    "logo": "https://tsosi.org/media/5e4ae00e-fd90-434d-bf5a-105dcd32582a/logo/University_at_Buffalo_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T373498"
+   "tsosi": "https://tsosi.org/entities/T373498",
+   "departures": [
+    {
+     "database": "Scopus",
+     "access_end_date": "2018-03-01",
+     "source_url": "https://library.buffalo.edu/news/stories/2018/02/scopus-cancellation.html",
+     "replacement": [
+      "Web of Science"
+     ]
+    }
+   ]
   },
   {
    "name": "Concordia University",
    "country": "CA",
-   "database": "Scopus",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://library.concordia.ca/research/bibliometrics/major-citation-databases.php",
-   "replacement": [
-    "OpenAlex",
-    "Google Scholar",
-    "Web of Science"
-   ],
    "ror": "https://ror.org/0420zvk78",
    "lat": 45.50884,
    "lon": -73.58781,
    "logo": "https://tsosi.org/media/31067046-b53d-4a15-861f-610fa452b05a/logo/Concordia_univ_montreal_textlogo.png",
-   "tsosi": "https://tsosi.org/entities/T440572"
+   "tsosi": "https://tsosi.org/entities/T440572",
+   "departures": [
+    {
+     "database": "Scopus",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://library.concordia.ca/research/bibliometrics/major-citation-databases.php",
+     "replacement": [
+      "OpenAlex",
+      "Google Scholar",
+      "Web of Science"
+     ]
+    }
+   ]
   },
   {
    "name": "Centre national de la recherche scientifique",
    "country": "FR",
-   "database": "WoS",
-   "access_end_date": "2026-01-01",
-   "source_url": "https://www.cnrs.fr/en/update/cnrs-breaking-free-web-science",
-   "replacement": [
-    "OpenAlex",
-    "Crossref",
-    "HAL",
-    "Dimensions"
-   ],
    "ror": "https://ror.org/02feahw73",
    "lat": 48.85341,
    "lon": 2.3488,
    "logo": "https://tsosi.org/media/871c909a-e139-48e1-acfb-c0c15e91e7ce/logo/Cnrs-logo.svg",
-   "tsosi": "https://tsosi.org/entities/T770606"
+   "tsosi": "https://tsosi.org/entities/T770606",
+   "departures": [
+    {
+     "database": "Scopus",
+     "access_end_date": "2024-01-01",
+     "source_url": "https://www.cnrs.fr/en/update/cnrs-has-unsubscribed-scopus-publications-database",
+     "replacement": [
+      "OpenAlex",
+      "Crossref",
+      "HAL",
+      "Dimensions"
+     ]
+    },
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://www.cnrs.fr/en/update/cnrs-breaking-free-web-science",
+     "replacement": [
+      "OpenAlex",
+      "Crossref",
+      "HAL",
+      "Dimensions"
+     ]
+    }
+   ]
   },
   {
    "name": "Dutch Research Council",
    "country": "NL",
-   "database": "WoS",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
-   "replacement": [
-    "OpenAlex",
-    "Crossref"
-   ],
    "ror": "https://ror.org/04jsz6e67",
    "lat": 52.07667,
    "lon": 4.29861,
    "logo": "https://tsosi.org/media/ca143f84-6e7b-4e73-ba9e-3b3ca56b1daa/logo/NWO_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T252881"
+   "tsosi": "https://tsosi.org/entities/T252881",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
+     "replacement": [
+      "OpenAlex",
+      "Crossref"
+     ]
+    },
+    {
+     "database": "Scopus",
+     "access_end_date": "2027-01-01",
+     "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
+     "replacement": [
+      "OpenAlex",
+      "Crossref"
+     ]
+    }
+   ]
   },
   {
    "name": "Rensselaer Polytechnic Institute",
    "country": "US",
-   "database": "WoS",
-   "access_end_date": "2021-01-16",
-   "source_url": "https://library.rpi.edu/announcements/rensselaer-libraries-now-provides-access-scopus",
-   "replacement": [
-    "Scopus"
-   ],
    "ror": "https://ror.org/01rtyzb94",
    "lat": 42.72841,
    "lon": -73.69179,
-   "logo": null
-  },
-  {
-   "name": "Centre national de la recherche scientifique",
-   "country": "FR",
-   "database": "Scopus",
-   "access_end_date": "2024-01-01",
-   "source_url": "https://www.cnrs.fr/en/update/cnrs-has-unsubscribed-scopus-publications-database",
-   "replacement": [
-    "OpenAlex",
-    "Crossref",
-    "HAL",
-    "Dimensions"
-   ],
-   "ror": "https://ror.org/02feahw73",
-   "lat": 48.85341,
-   "lon": 2.3488,
-   "logo": "https://tsosi.org/media/871c909a-e139-48e1-acfb-c0c15e91e7ce/logo/Cnrs-logo.svg",
-   "tsosi": "https://tsosi.org/entities/T770606"
-  },
-  {
-   "name": "Dutch Research Council",
-   "country": "NL",
-   "database": "Scopus",
-   "access_end_date": "2027-01-01",
-   "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
-   "replacement": [
-    "OpenAlex",
-    "Crossref"
-   ],
-   "ror": "https://ror.org/04jsz6e67",
-   "lat": 52.07667,
-   "lon": 4.29861,
-   "logo": "https://tsosi.org/media/ca143f84-6e7b-4e73-ba9e-3b3ca56b1daa/logo/NWO_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T252881"
+   "logo": null,
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2021-01-16",
+     "source_url": "https://library.rpi.edu/announcements/rensselaer-libraries-now-provides-access-scopus",
+     "replacement": [
+      "Scopus"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -13,6 +13,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 DATABASES = ["WoS", "Scopus"]
 # Trailing alias in a name, e.g. "Dutch Research Council (NWO)": the name field only keeps the full name
 ALIAS = re.compile(r"\s*\([A-Z0-9][A-Z0-9&.\-]{1,11}\)\s*$")
+DEPARTURE_FIELDS = ["database", "access_end_date", "source_url", "replacement"]
 LICENSE = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 
@@ -77,6 +78,21 @@ def problems(u, coords):
         yield "no coordinates: provide a ror, or lat and lon"
 
 
+def group_by_institution(rows):
+    """One item per institution (unique ROR), with its departures (one per database) in a list."""
+    institutions = {}
+    for row in rows:
+        departure = {k: row.pop(k) for k in DEPARTURE_FIELDS}
+        institution = institutions.setdefault(row["ror"] or row["name"], {**row, "departures": []})
+        if any(d["database"] == departure["database"] for d in institution["departures"]):
+            print(f"ignored duplicate: {row['name']} / {departure['database']}")
+            continue
+        institution["departures"].append(departure)
+    for institution in institutions.values():
+        institution["departures"].sort(key=lambda d: d["access_end_date"] or "9999")
+    return list(institutions.values())
+
+
 def main():
     target = SITE / "institutions.json"
     previous = {}  # tsosi and logo already known by ROR, reused if the TSOSI API is down
@@ -116,13 +132,14 @@ def main():
     if not rows:
         raise SystemExit("No publishable institution in Grist")
 
-    content = {"license": LICENSE, "institutions": rows}
+    institutions = group_by_institution(rows)
+    content = {"license": LICENSE, "institutions": institutions}
     if target.exists() and json.loads(target.read_text(encoding="utf-8")).items() >= content.items():
-        print(f"{len(rows)} departures, no change")
+        print(f"{len(institutions)} institutions, {len(rows)} departures, no change")
         return
     payload = {"updated": date.today().isoformat(), **content}
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(rows)} departures written to {target}")
+    print(f"{len(institutions)} institutions, {len(rows)} departures written to {target}")
 
 
 if __name__ == "__main__":

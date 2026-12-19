@@ -1,26 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#FE5D26">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moving to Open Research Information</title>
   <meta name="description" content="Map of institutions that have stopped paying for Web of Science (Clarivate) or Scopus (Elsevier).">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="viz-root">
     <header class="page-header">
-      <div>
-        <h1>Moving to Open Research Information</h1>
-        <p class="subtitle">A map of universities, research organisations and funders that have ended, or announced the end of, their Web of Science or Scopus subscription in favour of open alternatives.</p>
-      </div>
+      <h1>Moving to Open Research Information</h1>
+      <p class="tagline">A crowdsourcing repository of institutions that have chosen to move to open bibliographic solutions.</p>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#context">Context</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </header>
 
-    <p id="adoption" class="adoption" hidden></p>
+    <p class="adoption">The following <strong class="count" id="adoption-count" aria-hidden="true">0</strong><span class="sr-only" id="adoption-count-sr"></span> institutions have ended their subscription in favor of open solutions such as&nbsp;<span class="swap"><span class="swap-word active" aria-hidden="true">OpenAlex.</span><span class="swap-word" aria-hidden="true">Lens.</span><span class="swap-word" aria-hidden="true">Crossref.</span><span class="sr-only">OpenAlex, Lens or Crossref.</span></span></p>
 
-    <ul class="logos" id="logos" aria-label="Institutions moving to open research information. Select one to see it on the map." hidden></ul>
+    <ul class="logos" id="logos" aria-label="Institutions that have ended their subscription. Select one to see it on the map." hidden></ul>
+
+    <div class="picker">
+      <select id="institution-select" aria-label="Choose an institution to see its details">
+        <option value="">Choose an institution&hellip;</option>
+      </select>
+      <a class="add-button" id="add-institution" href="https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7" target="_blank" rel="noopener"><strong>Is your institution missing?</strong><span>Add it with this form</span></a>
+    </div>
 
     <main class="layout">
       <div class="map-wrap">
@@ -28,23 +42,51 @@
         <div class="legend" aria-label="Legend">
           <div class="legend-row" data-database="WoS"><span class="swatch" style="--c: var(--series-1)"></span>Web of Science</div>
           <div class="legend-row" data-database="Scopus"><span class="swatch" style="--c: var(--series-2)"></span>Scopus</div>
-          <div class="legend-row" data-database="WoS+Scopus"><span class="swatch" style="--c: var(--series-3)"></span>Web of Science + Scopus</div>
         </div>
       </div>
       <aside class="card" id="card" aria-live="polite"></aside>
     </main>
 
+    <div class="prose">
+      <section id="context">
+        <h2>Context</h2>
+        <p>Research institutions rely on commercial databases such as Web of Science (Clarivate) and Scopus (Elsevier) to find publications, follow their research output and feed evaluation and ranking exercises. These databases are closed and costly to access.</p>
+        <p>Open alternatives such as OpenAlex, Crossref or HAL are increasingly used instead. A growing number of universities, research organisations and funders have ended, or announced the end of, their subscriptions. This site lists them, so that others can see who has already moved and why.</p>
+      </section>
+
+      <section id="how-it-works">
+        <h2>How it works</h2>
+        <p>Each point on the map is an institution that has ended, or announced the end of, its access to Web of Science, Scopus, or both. Pick an institution in the drop-down list or click a point on the map to read the details: the end date, the open tools that replace the database, and the source of the information.</p>
+        <p>The data is curated by hand in a public Grist document. A script updates this site once a day: it adds each institution's logo and its page on TSOSI, then publishes the result again.</p>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <h3>What does "moving" mean?</h3>
+        <p>An institution is listed when it has ended, or publicly announced the end of, its subscription to Web of Science, Scopus, or both. Each entry links to the source of the information.</p>
+        <h3>My institution is missing or incorrect. What can I do?</h3>
+        <p>Use <a href="https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7" target="_blank" rel="noopener">this form</a> to suggest an addition or a correction. The card of each institution also has a "Correct and add details" link that pre-fills the form.</p>
+        <h3>Can I reuse the data?</h3>
+        <p>Yes. The data and the code are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The data is available on <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">Grist</a> and the code on <a href="https://github.com/tsosi-org/moving2ORI" target="_blank" rel="noopener">GitHub</a>.</p>
+        <h3>Why do some institutions show no logo?</h3>
+        <p>Logos come from <a href="https://tsosi.org" target="_blank" rel="noopener">TSOSI</a>. When TSOSI does not have a logo for an institution, only its name is shown.</p>
+      </section>
+
+    </div>
+
     <footer class="page-footer">
       <p>
-        <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">Data</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" aria-label="Data license: CC0 1.0">CC0 1.0</a>) -
-        <a href="https://github.com/tsosi-org/moving2ORI" target="_blank" rel="noopener">Source code</a> (<a href="https://github.com/tsosi-org/moving2ORI/blob/main/LICENSE" target="_blank" rel="noopener" aria-label="Source code license: CC0 1.0">CC0 1.0</a>)<span id="contrib-wrap" hidden> -
-        Is an institution missing? <a id="contrib" href="#" target="_blank" rel="noopener">Add an institution</a></span>
+        <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">
+        Data available on Grist</a> • <a href="https://github.com/tsosi-org/moving2ORI" target="_blank" rel="noopener">Code available on GitHub</a>
       </p>
+      <p>GRICAD • Universit&eacute; Grenoble Alpes</p>
+      <p>2027 • licence <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Creative Common CC0</a></p>
     </footer>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>

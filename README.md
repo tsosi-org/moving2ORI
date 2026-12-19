@@ -17,6 +17,11 @@ Is an institution missing or incorrect? Use [this form](https://tsosi.getgrist.c
     python3 scripts/data_update.py          # update the data from Grist
     python3 -m http.server -d site          # serve the site on http://localhost:8000
 
+## color scheme
+
+#FE5D26 
+#F2C078 
+#FAEDCA
 
 ## License
 

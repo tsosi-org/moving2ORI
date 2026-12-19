@@ -27,19 +27,14 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// The data has one row per departure (institution × database); the map has one point per institution
-function groupByInstitution(rows) {
-  const groups = new Map();
-  for (const { database, access_end_date, source_url, replacement, ...institution } of rows) {
-    const key = institution.ror || institution.name;
-    if (!groups.has(key)) groups.set(key, { ...institution, departures: [] });
-    groups.get(key).departures.push({ database, access_end_date, source_url, replacement });
-  }
-  for (const u of groups.values()) {
-    u.database = new Set(u.departures.map((d) => d.database)).size > 1 ? "WoS+Scopus" : u.departures[0].database;
+// The data has one item per institution, with its departures (one per database) in a list.
+// The map shows one point per institution, coloured by database.
+function prepareInstitutions(list) {
+  for (const u of list) {
     u.departures.sort((a, b) => (a.access_end_date || "9999").localeCompare(b.access_end_date || "9999"));
+    u.database = new Set(u.departures.map((d) => d.database)).size > 1 ? "WoS+Scopus" : u.departures[0].database;
   }
-  return [...groups.values()];
+  return list;
 }
 
 function isUndated(d) {
@@ -65,8 +60,8 @@ function departSentences(departures) {
     const names = labels.map((b) => `<strong>${escapeHtml(b)}</strong>`).join(" and ");
     const alt = (d.replacement || []).length
       ? ` in favor of <strong>${d.replacement.map(escapeHtml).join(", ")}</strong>` : "";
-    if (isUndated(d)) return `Access to ${names} will stop${alt} (date unknown).`;
-    return `In ${monthFmt.format(new Date(d.access_end_date))} access to ${names} ${isDone(d) ? "stopped" : "will stop"}${alt}.`;
+    if (isUndated(d)) return `Subscription to ${names} will stop${alt} (date unknown).`;
+    return `In ${monthFmt.format(new Date(d.access_end_date))} subscription to ${names} ${isDone(d) ? "stopped" : "will stop"}${alt}.`;
   });
 }
 
@@ -80,14 +75,11 @@ function markerIcon(u, selected = false) {
 
 function clusterIcon(cluster) {
   const children = cluster.getAllChildMarkers();
-  let done = 0;
-  const stops = [];
-  for (const [database, { color }] of Object.entries(DATABASES)) {
-    const n = children.filter((m) => m.options.database === database).length;
-    if (!n) continue;
-    stops.push(`var(${color}) ${(done / children.length) * 360}deg ${((done + n) / children.length) * 360}deg`);
-    done += n;
-  }
+  // "both" institutions count half for each database
+  const count = (db) => children.filter((m) => m.options.database === db).length;
+  const both = count("WoS+Scopus");
+  const wos = ((count("WoS") + both / 2) / children.length) * 360;
+  const stops = [`var(--series-1) 0deg ${wos}deg`, `var(--series-2) ${wos}deg 360deg`];
   return L.divIcon({
     className: "",
     iconSize: [32, 32],
@@ -117,7 +109,7 @@ const COUNTRY_BOUNDS = {
   GB: [49.9, -8.2, 60.9, 1.8], CA: [42, -135, 60, -55], US: [24.5, -125, 49.5, -66.9],
 };
 
-const EMPTY_CARD = `<p class="card-empty">Select an institution on the map or in the list above to see the details.</p>`;
+const EMPTY_CARD = `<p class="card-empty">Select an institution<br>in the list above or on the map<br>to see the details.</p>`;
 
 function cardHtml(u) {
   return `${u.logo ? `<img class="card-logo" src="${escapeHtml(u.logo)}" alt="">` : ""}
@@ -132,8 +124,7 @@ function cardHtml(u) {
           ...u.departures.map((d) => ["database", d.database]), // multiple choice: one key per database
         ]))}" target="_blank" rel="noopener">Correct and add details</a></p>`
         : ""}
-    </div>
-    ${u.tsosi ? `<p class="card-footer"><a href="${escapeHtml(u.tsosi)}" target="_blank" rel="noopener">More on TSOSI</a></p>` : ""}`;
+    </div>`;
 }
 
 const clusters = L.markerClusterGroup({
@@ -150,11 +141,47 @@ const markers = new Map(); // key (ROR or name) -> marker
 const institutions = new Map(); // key -> institution
 let selectedKey = null;
 
+// Sentence above the list: the highlighted words slide (GSAP).
+// All words of a chip share the same grid cell, so the chip (and the sentence) never changes size.
+function setupSwaps() {
+  document.querySelectorAll(".swap").forEach((slot, n) => {
+    const words = [...slot.querySelectorAll(".swap-word")];
+    let i = 0;
+    const next = () => {
+      if (document.hidden) return;
+      const from = words[i];
+      i = (i + 1) % words.length;
+      const to = words[i];
+      if (!window.gsap) { // GSAP blocked or not loaded (some privacy settings): same effect with the browser's own animations
+        const opts = { duration: 600, easing: "ease-in-out", fill: "forwards" };
+        const out = [{ transform: "translateY(0)" }, { transform: "translateY(100%)" }];
+        const inn = [{ transform: "translateY(-100%)" }, { transform: "translateY(0)" }];
+        from.getAnimations().forEach((a) => a.cancel());
+        to.getAnimations().forEach((a) => a.cancel());
+        to.style.visibility = "visible";
+        from.classList.remove("active");
+        from.style.visibility = "visible";
+        from.animate(out, opts).finished.then(() => (from.style.visibility = "hidden")).catch(() => {});
+        to.animate(inn, opts);
+        return;
+      }
+      // GSAP: pure slide, no opacity change (avoids flicker): the old word leaves downwards while the next one comes from the top
+      gsap.timeline({ defaults: { duration: 0.6, ease: "power2.inOut", force3D: true } })
+        .to(from, { yPercent: 100 })
+        .fromTo(to, { yPercent: -100, visibility: "visible" }, { yPercent: 0 }, "<")
+        .set(from, { visibility: "hidden" });
+    };
+    setTimeout(() => setInterval(next, 3000), 1500 * n); // the two chips do not change at the same time
+  });
+}
+setupSwaps();
+
 // A single selection state: logo tile, info card and map point all follow the same key
 function selectInstitution(key) {
   const previous = selectedKey;
   selectedKey = key;
-  const ul = $("logos");
+  $("institution-select").value = key ?? ""; // the drop-down (small screens) follows the selection
+  const ul = $("logos"); // logo grid (large screens)
   ul.classList.toggle("has-selection", key !== null);
   ul.querySelectorAll("button").forEach((b) => {
     b.classList.toggle("selected", b.dataset.key === key);
@@ -163,6 +190,7 @@ function selectInstitution(key) {
   $("card").innerHTML = key !== null ? cardHtml(institutions.get(key)) : EMPTY_CARD;
   // replaceState: the anchor is updated without scrolling or adding a history entry
   history.replaceState(null, "", key !== null ? `#${encodeURIComponent(key)}` : location.pathname + location.search);
+  if (key !== null) $("card").scrollIntoView({ block: "nearest", behavior: "smooth" }); // on small screens the card can be out of view
   for (const k of [previous, key]) {
     const marker = markers.get(k);
     if (marker) {
@@ -172,10 +200,20 @@ function selectInstitution(key) {
   }
 }
 
-// One fixed-size tile per institution; the logo is contained without distortion (object-fit)
+// Random order (Fisher-Yates)
+function shuffled(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Large screens: one fixed-size tile per institution; the logo is contained without distortion (object-fit)
 function setupLogos(list) {
   const ul = $("logos");
-  for (const u of [...list].sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const u of shuffled(list)) { // random order at each visit
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.type = "button";
@@ -205,6 +243,49 @@ function textLabel(name) {
   return span;
 }
 
+// The "add" button is the last tile of the grid on large screens, and sits next to the drop-down on small ones
+const SMALL_SCREEN = window.matchMedia("(max-width: 800px)");
+function placeAddButton() {
+  const button = $("add-institution");
+  if (SMALL_SCREEN.matches) {
+    document.querySelector(".picker").append(button);
+  } else {
+    let li = document.getElementById("add-item");
+    if (!li) {
+      li = document.createElement("li");
+      li.id = "add-item";
+      $("logos").append(li);
+    }
+    li.append(button);
+  }
+}
+
+// Small screens: drop-down list of the institutions, sorted by name
+function setupPicker(list) {
+  const select = $("institution-select");
+  for (const u of [...list].sort((a, b) => a.name.localeCompare(b.name))) {
+    const option = document.createElement("option");
+    option.value = keyOf(u);
+    option.textContent = u.name;
+    select.append(option);
+  }
+  select.addEventListener("change", () => (select.value ? showOnMap(select.value) : selectInstitution(null)));
+}
+
+// Counts from 0 to n when the page opens
+function countUp(el, n) {
+  el.style.minWidth = `${String(n).length}ch`; // the sentence does not move while the number grows
+  $("adoption-count-sr").textContent = n;
+  const start = performance.now();
+  const duration = 1600;
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(n * (1 - Math.pow(1 - t, 3))); // ease-out
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 // Frames the institution's country (with some of its neighbours), without zooming on the point, and selects it
 function showOnMap(key) {
   const marker = markers.get(key);
@@ -222,20 +303,15 @@ function showOnMap(key) {
     if (parent && parent !== marker) parent.spiderfy();
   };
   setTimeout(() => reveal(10), 0);
-  $("map").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $(SMALL_SCREEN.matches ? "card" : "map").scrollIntoView({ behavior: "smooth", block: SMALL_SCREEN.matches ? "start" : "nearest" });
 }
 
 async function init() {
-  if (CONFIG.contribUrl) {
-    $("contrib").href = contribLink({ type: "Addition" });
-    $("contrib-wrap").hidden = false;
-  }
+  if (CONFIG.contribUrl) $("add-institution").href = contribLink({ type: "Addition" }); // opens the form on "Addition"
 
   const data = await (await fetch("institutions.json")).json();
-  const list = groupByInstitution(data.institutions);
-  $("adoption").textContent = `${list.length} ${list.length === 1 ? "institution is" : "institutions are"} moving to open research information`;
-  $("adoption").hidden = false;
-  const present = new Set(list.map((u) => u.database));
+  const list = prepareInstitutions(data.institutions);
+  const present = new Set(list.flatMap((u) => (u.database === "WoS+Scopus" ? ["WoS", "Scopus"] : [u.database])));
   document.querySelectorAll(".legend-row[data-database]").forEach((row) => (row.hidden = !present.has(row.dataset.database)));
 
   for (const u of list) {
@@ -248,8 +324,18 @@ async function init() {
     institutions.set(key, u);
   }
   setupLogos(list);
+  setupPicker(list);
+  placeAddButton();
+  SMALL_SCREEN.addEventListener("change", placeAddButton);
+  countUp($("adoption-count"), list.length);
   $("card").innerHTML = EMPTY_CARD;
   map.on("click", () => selectInstitution(null)); // click on an empty area: deselect
+  // A click anywhere else on the page (not on the list, a map point, the card or a link) also deselects
+  document.addEventListener("click", (e) => {
+    if (selectedKey === null) return;
+    if (e.target.closest(".logos button, select, .leaflet-marker-icon, .leaflet-control, .card, a")) return;
+    selectInstitution(null);
+  });
 
   // Direct link: /#02en5vm52 opens the institution's card (on load, or when the anchor changes)
   const openFromHash = () => {
