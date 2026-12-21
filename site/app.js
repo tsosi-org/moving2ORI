@@ -400,7 +400,7 @@ function markdownToHtml(md) {
   }
   return open ? html + "</section>" : html;
 }
-fetch("textual_content.md")
+fetch("textual_content.md", { cache: "no-cache" }) // no-cache: always ask the server whether the file changed
   .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
   .then((md) => {
     $("prose").innerHTML = markdownToHtml(md);
@@ -552,7 +552,7 @@ function showOnMap(key) {
 
 async function init() {
 
-  const data = await (await fetch("institutions.json")).json();
+  const data = await (await fetch("institutions.json", { cache: "no-cache" })).json(); // no-cache: a data update shows at once, not after the 10 min cache of GitHub Pages
   const list = prepareInstitutions(data.institutions);
   const present = new Set(list.flatMap((u) => (u.database === "WoS+Scopus" ? ["WoS", "Scopus"] : [u.database])));
   document.querySelectorAll(".legend-row[data-database]").forEach((row) => (row.hidden = !present.has(row.dataset.database)));

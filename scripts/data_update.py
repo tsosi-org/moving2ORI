@@ -22,6 +22,12 @@ def full_name(name):
     return ALIAS.sub("", name).strip() or name
 
 
+def is_included(u):
+    """Only the rows marked "included" in Grist are published (a Toggle column, or a Text one holding "true")."""
+    value = u.get("included")
+    return value is True or (isinstance(value, str) and value.strip().lower() == "true")
+
+
 def get(url):
     with urllib.request.urlopen(url, timeout=60) as resp:
         return json.load(resp)
@@ -106,6 +112,9 @@ def main():
     rows = []
     for record in get(GRIST)["records"]:
         u = record["fields"]
+        if not is_included(u):
+            print(f"not included: {u.get('name')}")
+            continue
         coords = coordinates(u)
         issues = list(problems(u, coords))
         if issues:
