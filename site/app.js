@@ -252,6 +252,29 @@ function setupTimeline(list) {
   drawTimelineArrows();
 }
 
+// Small white arrows in the menu bar, between the links (same random spirit as the timeline)
+function drawNavArrows() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  nav.querySelectorAll(".nav-arrow").forEach((n) => n.remove());
+  const width = nav.clientWidth;
+  const navLeft = nav.getBoundingClientRect().left;
+  const blocked = [...nav.querySelectorAll("a")].map((a) => {
+    const r = a.getBoundingClientRect();
+    return [r.left - navLeft - 6, r.right - navLeft + 6];
+  });
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, x = 18 + rand() * 20; x < width - 14; i++, x += 26 + rand() * 40) {
+    if (blocked.some(([l, r]) => x > l && x < r)) continue;
+    const a = document.createElement("span");
+    a.className = "nav-arrow";
+    a.style.left = `${x}px`;
+    a.style.transform = `rotate(${[-34, 22, -12, 38, -26, 10][i % 6]}deg)`;
+    nav.append(a);
+  }
+}
+
 // Small white arrows spread along the line, never on a point or a year mark
 function drawTimelineArrows() {
   const track = $("tl-track");
@@ -351,7 +374,75 @@ function updateTimeline(key) {
     el.classList.toggle("is-hidden", xs.some((d) => Math.abs(d - px) < 38));
   });
 }
-window.addEventListener("resize", () => { drawTimelineArrows(); updateTimeline(selectedKey); });
+// Text of the sections: loaded from textual_content.md (edited by hand) and turned into HTML.
+// Supported: "## Title {#anchor}" (section), "### Title", paragraphs, [link](url), **bold**, *italic*.
+function markdownInline(text) {
+  return escapeHtml(text)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) =>
+      `<a href="${url}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+function markdownToHtml(md) {
+  let html = "";
+  let open = false;
+  for (const block of md.replace(/<!--[\s\S]*?-->/g, "").split(/\n\s*\n/)) {
+    const text = block.trim().replace(/\s*\n\s*/g, " ");
+    if (!text) continue;
+    const h2 = text.match(/^##\s+(.+?)(?:\s*\{#([\w-]+)\})?$/);
+    const h3 = text.match(/^###\s+(.+)$/);
+    if (h2 && !h3) {
+      if (open) html += "</section>";
+      html += `<section${h2[2] ? ` id="${h2[2]}"` : ""}><h2>${markdownInline(h2[1])}</h2>`;
+      open = true;
+    } else if (h3) html += `<h3>${markdownInline(h3[1])}</h3>`;
+    else html += `<p>${markdownInline(text)}</p>`;
+  }
+  return open ? html + "</section>" : html;
+}
+fetch("textual_content.md")
+  .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+  .then((md) => {
+    $("prose").innerHTML = markdownToHtml(md);
+    // Direct link to a section (/#faq): the section did not exist yet when the page loaded
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.closest("#prose")) target.scrollIntoView();
+  })
+  .catch((err) => console.error("textual_content.md could not be loaded", err));
+
+// Menu (and the "add" box): animated scroll to the section. Done by hand (requestAnimationFrame) because the browser's own
+// smooth scrolling is turned off by some systems (e.g. Windows "Animation effects" off) and then jumps.
+let menuScrollFrame = null;
+function animateScrollTo(targetY, duration = 700) {
+  if (menuScrollFrame) cancelAnimationFrame(menuScrollFrame);
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  const start = performance.now();
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // easeInOutCubic
+  const step = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    window.scrollTo({ top: startY + distance * ease(t), behavior: "instant" }); // "instant": bypass the CSS scroll-behavior
+    menuScrollFrame = t < 1 ? requestAnimationFrame(step) : null;
+  };
+  menuScrollFrame = requestAnimationFrame(step);
+}
+// Same for the "Is your institution missing?" box, which leads to the "How to add your institution" section
+document.querySelectorAll('.site-nav a[href^="#"], #add-institution').forEach((a) => {
+  a.addEventListener("click", (e) => {
+    const target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.min(target.getBoundingClientRect().top + window.scrollY - margin, maxY);
+    animateScrollTo(y);
+    history.pushState(null, "", a.getAttribute("href"));
+  });
+});
+
+drawNavArrows();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawNavArrows);
+window.addEventListener("resize", () => { drawNavArrows(); drawTimelineArrows(); updateTimeline(selectedKey); });
 
 // Random order (Fisher-Yates)
 function shuffled(array) {
@@ -460,7 +551,6 @@ function showOnMap(key) {
 }
 
 async function init() {
-  if (CONFIG.contribUrl) $("add-institution").href = contribLink({ type: "Addition" }); // opens the form on "Addition"
 
   const data = await (await fetch("institutions.json")).json();
   const list = prepareInstitutions(data.institutions);

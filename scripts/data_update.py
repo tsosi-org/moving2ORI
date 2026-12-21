@@ -15,6 +15,7 @@ DATABASES = ["WoS", "Scopus"]
 ALIAS = re.compile(r"\s*\([A-Z0-9][A-Z0-9&.\-]{1,11}\)\s*$")
 DEPARTURE_FIELDS = ["database", "access_end_date", "source_url", "replacement"]
 LICENSE = "https://creativecommons.org/publicdomain/zero/1.0/"
+DATE_MODIFIED = re.compile(r'("dateModified":\s*)"\d{4}-\d{2}-\d{2}"')
 
 
 def full_name(name):
@@ -137,9 +138,22 @@ def main():
     if target.exists() and json.loads(target.read_text(encoding="utf-8")).items() >= content.items():
         print(f"{len(institutions)} institutions, {len(rows)} departures, no change")
         return
-    payload = {"updated": date.today().isoformat(), **content}
+    today = date.today().isoformat()
+    payload = {"updated": today, **content}
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(institutions)} institutions, {len(rows)} departures written to {target}")
+    update_date_modified(today)
+
+
+def update_date_modified(day):
+    """Puts the date of the data change in the JSON-LD of the page ("dateModified" of the Dataset)."""
+    page = SITE / "index.html"
+    html = page.read_text(encoding="utf-8")
+    new, count = DATE_MODIFIED.subn(rf'\g<1>"{day}"', html)
+    if count != 1:
+        print(f'"dateModified" found {count} times in {page.name} instead of once: not updated')
+        return
+    page.write_text(new, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":

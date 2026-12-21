@@ -12,17 +12,65 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="favicon-180.png">
   <link rel="stylesheet" href="style.css">
+  <!-- Structured data (schema.org). "dateModified" is updated by scripts/data_update.py when the data changes. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "TBA#website",
+        "url": "TBA",
+        "name": "Moving to Open Research Information",
+        "description": "TBA",
+        "inLanguage": "en",
+        "author": [{ "@id": "#lefeuvre" }, { "@id": "https://orcid.org/0000-0002-1834-3007" }],
+        "publisher": { "@id": "#uga" },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "@type": "Dataset",
+        "@id": "TBA#dataset",
+        "url": "TBA",
+        "name": "Institutions moving to open research information",
+        "description": "TBA",
+        "keywords": ["open research information", "bibliographic databases", "Web of Science", "Scopus", "OpenAlex", "Barcelona Declaration"],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-18",
+        "creator": [{ "@id": "#lefeuvre" }, { "@id": "https://orcid.org/0000-0002-1834-3007" }],
+        "publisher": { "@id": "#uga" },
+        "distribution": [
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "TBA" },
+          { "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": "https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI", "name": "Grist document" }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/tsosi-org/moving2ORI",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "author": [{ "@id": "#lefeuvre" }, { "@id": "https://orcid.org/0000-0002-1834-3007" }]
+      },
+      { "@type": "Person", "@id": "#lefeuvre", "name": "Baptiste Lefeuvre", "givenName": "Baptiste", "familyName": "Lefeuvre", "affiliation": { "@id": "#gricad" } },
+      { "@type": "Person", "@id": "https://orcid.org/0000-0002-1834-3007", "name": "Maxence Larrieu", "givenName": "Maxence", "familyName": "Larrieu", "affiliation": { "@id": "#gricad" } },
+      { "@type": "ResearchOrganization", "@id": "#gricad", "name": "GRICAD", "url": "https://gricad.univ-grenoble-alpes.fr", "parentOrganization": { "@id": "#uga" } },
+      { "@type": "CollegeOrUniversity", "@id": "#uga", "name": "Université Grenoble Alpes", "url": "https://www.univ-grenoble-alpes.fr", "identifier": "https://ror.org/02rx3b187" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="viz-root">
     <header class="page-header">
       <h1>Moving to Open Research Information</h1>
+      <div class="head-block">
       <p class="tagline">A crowdsourcing repository of institutions that have chosen to move to open bibliographic solutions.</p>
       <nav class="site-nav" aria-label="Sections">
         <a href="#context">Context</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="#add-your-institution">Add your institution</a>
         <a href="#faq">FAQ</a>
       </nav>
+      </div>
     </header>
 
     <p class="adoption">The following <strong class="count" id="adoption-count" aria-hidden="true">0</strong><span class="sr-only" id="adoption-count-sr"></span> institutions have ended their subscription in favor of open solutions such as&nbsp;<span class="swap"><span class="swap-word active" aria-hidden="true">OpenAlex.</span><span class="swap-word" aria-hidden="true">Lens.</span><span class="swap-word" aria-hidden="true">Crossref.</span><span class="sr-only">OpenAlex, Lens or Crossref.</span></span></p>
@@ -33,7 +81,7 @@
       <select id="institution-select" aria-label="Choose an institution to see its details">
         <option value="">Choose an institution&hellip;</option>
       </select>
-      <a class="add-button" id="add-institution" href="https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7" target="_blank" rel="noopener"><strong>Is your institution missing?</strong><span>Add it with this form</span></a>
+      <a class="add-button" id="add-institution" href="#add-your-institution"><strong>Is your institution missing?</strong></a>
     </div>
 
     <section class="timeline" id="timeline" role="img" aria-label="Timeline of the dates when institutions end their subscription. A bigger point means more institutions on the same date.">
@@ -53,40 +101,15 @@
       <aside class="card" id="card" aria-live="polite"></aside>
     </main>
 
-    <div class="prose">
-      <section id="context">
-        <h2>Context</h2>
-        <p>Research institutions rely on commercial databases such as Web of Science (Clarivate) and Scopus (Elsevier) to find publications, follow their research output and feed evaluation and ranking exercises. These databases are closed and costly to access.</p>
-        <p>Open alternatives such as OpenAlex, Crossref or HAL are increasingly used instead. A growing number of universities, research organisations and funders have ended, or announced the end of, their subscriptions. This site lists them, so that others can see who has already moved and why.</p>
-      </section>
-
-      <section id="how-it-works">
-        <h2>How it works</h2>
-        <p>Each point on the map is an institution that has ended, or announced the end of, its access to Web of Science, Scopus, or both. Pick an institution in the drop-down list or click a point on the map to read the details: the end date, the open tools that replace the database, and the source of the information.</p>
-        <p>The data is curated by hand in a public Grist document. A script updates this site once a day: it adds each institution's logo and its page on TSOSI, then publishes the result again.</p>
-      </section>
-
-      <section id="faq">
-        <h2>FAQ</h2>
-        <h3>What does "moving" mean?</h3>
-        <p>An institution is listed when it has ended, or publicly announced the end of, its subscription to Web of Science, Scopus, or both. Each entry links to the source of the information.</p>
-        <h3>My institution is missing or incorrect. What can I do?</h3>
-        <p>Use <a href="https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7" target="_blank" rel="noopener">this form</a> to suggest an addition or a correction. The card of each institution also has a "Correct and add details" link that pre-fills the form.</p>
-        <h3>Can I reuse the data?</h3>
-        <p>Yes. The data and the code are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The data is available on <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">Grist</a> and the code on <a href="https://github.com/tsosi-org/moving2ORI" target="_blank" rel="noopener">GitHub</a>.</p>
-        <h3>Why do some institutions show no logo?</h3>
-        <p>Logos come from <a href="https://tsosi.org" target="_blank" rel="noopener">TSOSI</a>. When TSOSI does not have a logo for an institution, only its name is shown.</p>
-      </section>
-
-    </div>
+    <!-- Text of the sections: edit textual_content.md, not this page -->
+    <div class="prose" id="prose"></div>
 
     <footer class="page-footer">
       <p>
         <a href="https://tsosi.getgrist.com/4WYdUs4vNqzY/Moving2ORI" target="_blank" rel="noopener">
         Data available on Grist</a> • <a href="https://github.com/tsosi-org/moving2ORI" target="_blank" rel="noopener">Code available on GitHub</a>
       </p>
-      <p>GRICAD • Universit&eacute; Grenoble Alpes</p>
-      <p>2027 • licence <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Creative Common CC0</a></p>
+      <p><a href="https://gricad.univ-grenoble-alpes.fr" target="_blank" rel="noopener">GRICAD</a> • <a href="https://www.univ-grenoble-alpes.fr" target="_blank" rel="noopener">Universit&eacute; Grenoble Alpes</a> • 2027 • <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Licence Creative Common CC0</a></p>
     </footer>
   </div>
 
