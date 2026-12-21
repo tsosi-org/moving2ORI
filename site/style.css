@@ -142,10 +142,9 @@ a:hover { color: var(--brand); text-decoration-color: var(--brand); }
 .add-button:active { background: #F2C078; }
 
 /* Timeline: the gradient line, with one point per date (bigger = more institutions) */
-.timeline { position: relative; margin: 6px 0 4px; padding: 22px 28px 0; } /* room above for the "today" label */
+.timeline { position: relative; margin: 6px 0 4px; padding: 0 28px; }
 .tl-track { position: relative; height: 32px; }
 .tl-line { position: absolute; left: 0; right: 0; top: 9px; height: 14px; border-radius: 7px; background: var(--gradient); }
-.tl-yeartick { position: absolute; top: 50%; width: 2px; height: 26px; transform: translate(-50%, -50%); border-radius: 1px; background: rgba(43, 18, 6, 0.6); z-index: 1; } /* year mark crossing the line */
 .tl-dot {
   position: absolute;
   top: 50%;
@@ -172,8 +171,6 @@ a:hover { color: var(--brand); text-decoration-color: var(--brand); }
 .tl-pop-box button { padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: var(--text-primary); font: 600 0.92rem/1.3 var(--font); text-align: left; cursor: pointer; }
 .tl-pop-box button:hover, .tl-pop-box button:focus-visible { background: var(--brand-tint); color: var(--brand); outline: none; }
 .tl-pop-box button.current { box-shadow: inset 3px 0 0 var(--brand); }
-.tl-today { position: absolute; top: -14px; bottom: -4px; width: 0; border-left: 2px dashed #2b1206; z-index: 0; pointer-events: none; } /* behind the points */
-.tl-today span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); color: #2b1206; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
 .tl-axis { position: relative; height: 34px; }
 .tl-year { position: absolute; top: 1px; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary); transition: opacity .15s; }
 .tl-year.is-hidden { opacity: 0; }
@@ -314,7 +311,7 @@ a:hover { color: var(--brand); text-decoration-color: var(--brand); }
   .viz-root { padding: 8px; }
   .page-header { padding: 18px 12px 14px; }
   .page-header h1 { font-size: 1.4rem; }
-  .timeline { padding: 22px 22px 0; }
+  .timeline { padding: 0 22px; }
   .tl-year { font-size: 0.7rem; }
   .adoption { font-size: 1.15rem; line-height: 1.4; }
   .picker { gap: 10px; }

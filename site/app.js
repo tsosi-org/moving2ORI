@@ -200,9 +200,9 @@ function selectInstitution(key) {
   }
 }
 
-// Timeline: starts two years before the earliest year of the data and ends in 2030.
-// Dates are rounded to the year: one point per year, on the year mark; the more institutions, the bigger the point.
-const TL = { start: Date.UTC(2018, 0, 1), end: Date.UTC(2031, 0, 1) };
+// Timeline: from one year before the first year of the data to one year after the last one.
+// Dates are rounded to the year: one point per year, above the year label; the more institutions, the bigger the point.
+const TL = { start: 0, end: 1 };
 const tlPercent = (iso) => ((Date.parse(iso) - TL.start) / (TL.end - TL.start)) * 100;
 
 function setupTimeline(list) {
@@ -217,29 +217,20 @@ function setupTimeline(list) {
       perYear.get(year).add(keyOf(u));
     }
   }
-  const firstYear = Math.min(...[...perYear.keys()].map(Number), 2030);
-  const startYear = firstYear - 2;
-  TL.start = Date.UTC(startYear, 0, 1);
+  const years = [...perYear.keys()].map(Number);
+  const startYear = Math.min(...years) - 1;
+  const endYear = Math.max(...years) + 1;
+  TL.start = Date.UTC(startYear - 1, 6, 1); // half a year of margin on each side, so the end labels are not cut
+  TL.end = Date.UTC(endYear, 6, 1);
 
   // Year labels below the line: every year
-  for (let year = startYear; year <= 2030; year++) {
+  for (let year = startYear; year <= endYear; year++) {
     const label = document.createElement("span");
     label.className = "tl-year";
     label.style.left = `${tlPercent(`${year}-01-01`)}%`;
     label.textContent = year;
     axis.append(label);
-    const mark = document.createElement("span"); // the year mark crosses the line
-    mark.className = "tl-yeartick";
-    mark.style.left = label.style.left;
-    track.append(mark);
   }
-
-  // "Today" marker: dashed line across the timeline
-  const now = document.createElement("span");
-  now.className = "tl-today";
-  now.style.left = `${tlPercent(today)}%`;
-  now.innerHTML = "<span>Today</span>";
-  track.append(now);
 
   for (const [year, keys] of perYear) {
     const date = `${year}-01-01`;
@@ -373,36 +364,6 @@ fetch("textual_content.md", { cache: "no-cache" }) // no-cache: always ask the s
     if (target && target.closest("#prose")) target.scrollIntoView();
   })
   .catch((err) => console.error("textual_content.md could not be loaded", err));
-
-// "Add" box: animated scroll to the section. Done by hand (requestAnimationFrame) because the browser's own
-// smooth scrolling is turned off by some systems (e.g. Windows "Animation effects" off) and then jumps.
-let menuScrollFrame = null;
-function animateScrollTo(targetY, duration = 700) {
-  if (menuScrollFrame) cancelAnimationFrame(menuScrollFrame);
-  const startY = window.scrollY;
-  const distance = targetY - startY;
-  const start = performance.now();
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // easeInOutCubic
-  const step = (now) => {
-    const t = Math.min((now - start) / duration, 1);
-    window.scrollTo({ top: startY + distance * ease(t), behavior: "instant" }); // "instant": bypass the CSS scroll-behavior
-    menuScrollFrame = t < 1 ? requestAnimationFrame(step) : null;
-  };
-  menuScrollFrame = requestAnimationFrame(step);
-}
-// "Is your institution missing?" box: leads to the "How to add your institution" section
-document.querySelectorAll("#add-institution").forEach((a) => {
-  a.addEventListener("click", (e) => {
-    const target = document.getElementById(a.getAttribute("href").slice(1));
-    if (!target) return;
-    e.preventDefault();
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    const maxY = document.documentElement.scrollHeight - window.innerHeight;
-    const y = Math.min(target.getBoundingClientRect().top + window.scrollY - margin, maxY);
-    animateScrollTo(y);
-    history.pushState(null, "", a.getAttribute("href"));
-  });
-});
 
 window.addEventListener("resize", () => updateTimeline(selectedKey));
 

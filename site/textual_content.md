@@ -2,7 +2,7 @@
 Text in markdown format of the page sections (under the map)
 
 How to edit:
-- "## Title {#anchor}" starts a section. The anchor is used by the menu (Context, Add your institution, FAQ)
+- "## Title {#anchor}" starts a section. The anchor gives a direct link to it (e.g. /#faq).
 - "### Title" is a sub-heading (used for the FAQ questions).
 - A blank line separates two paragraphs.
 -->
@@ -15,21 +15,15 @@ In the early 2020s, a new generation of tools appeared. They were built in the s
 
 This website highlights the research institutions that have made that change.
 
-## How to add your institution {#add-your-institution}
-
-Any institution that has canceled its subscription to a traditional bibliographic tool in favor of an open solution is welcome. The institution must have announced this decision publicly. Not sure what counts as an "open solution"? See the FAQ below.
-
-To add your institution, [fill in this Grist form](https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7). We check each suggestion by hand and publish it within a few days.
-
 ## FAQ {#faq}
 
 ### Who are you?
 
 We are Baptiste Lefeuvre and Maxence Larrieu, the [TSOSI team](https://tsosi.org). We had the idea in December 2026 and built a first version within a few weeks.
 
-### My institution is missing or incorrect. What can I do?
+### How can I add or correct an institution?
 
-Use [this form](https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7) to suggest an addition or a correction. Each institution's card also has a "Correct and add details" link that fills in part of the form for you.
+Any institution that has publicly announced the end of its subscription in favor of an open solution is welcome. Fill in [this form](https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7): we check each suggestion by hand and publish it within a few days. To correct an institution, use the "Correct and add details" link on its card, which fills in part of the form for you.
 
 ### What is an "open solution"?
 
