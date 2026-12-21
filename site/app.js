@@ -121,7 +121,6 @@ function cardHtml(u) {
       ${CONFIG.contribUrl
         ? `<p><a href="${escapeHtml(contribLink([
           ["type", "Correction"], ["institution", u.name], ["ror", u.ror],
-          ...u.departures.map((d) => ["database", d.database]), // multiple choice: one key per database
         ]))}" target="_blank" rel="noopener">Correct and add details</a></p>`
         : ""}
     </div>`;
