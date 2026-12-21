@@ -17,7 +17,7 @@ This website highlights the research institutions that have made that change.
 
 ## How to add your institution {#add-your-institution}
 
-Any institution that has canceled its subscription to a traditionnal bibliographic tool in favor of an open solution is welcome. The institution must have announced this decision publicly. Not sure what counts as an "open solution"? See the FAQ below.
+Any institution that has canceled its subscription to a traditional bibliographic tool in favor of an open solution is welcome. The institution must have announced this decision publicly. Not sure what counts as an "open solution"? See the FAQ below.
 
 To add your institution, [fill in this Grist form](https://tsosi.getgrist.com/forms/wFJtqyUuCVEg2TjV6RCAsy/7). We check each suggestion by hand and publish it within a few days.
 

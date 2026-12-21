@@ -61,7 +61,7 @@ function departSentences(departures) {
     const alt = (d.replacement || []).length
       ? ` in favor of <strong>${d.replacement.map(escapeHtml).join(", ")}</strong>` : "";
     if (isUndated(d)) return `Subscription to ${names} will stop${alt} (date unknown).`;
-    return `In ${monthFmt.format(new Date(d.access_end_date))} subscription to ${names} ${isDone(d) ? "stopped" : "will stop"}${alt}.`;
+    return `In ${monthFmt.format(new Date(d.access_end_date))}, subscription to ${names} ${isDone(d) ? "stopped" : "will stop"}${alt}.`;
   });
 }
 
