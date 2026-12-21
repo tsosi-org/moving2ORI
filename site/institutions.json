@@ -222,7 +222,8 @@
      "replacement": [
       "OpenAlex",
       "Google Scholar",
-      "Scopus"
+      "Scopus",
+      "PubMed"
      ]
     }
    ]
@@ -244,22 +245,6 @@
       "OpenAlex",
       "Consensus"
      ]
-    }
-   ]
-  },
-  {
-   "name": "Heriot-Watt University",
-   "country": "GB",
-   "ror": "https://ror.org/04mghma93",
-   "lat": 55.95206,
-   "lon": -3.19648,
-   "logo": null,
-   "departures": [
-    {
-     "database": "WoS",
-     "access_end_date": "2026-09-30",
-     "source_url": "https://isguides.hw.ac.uk/az/web-of-science-previously-called-web-of-knowledge",
-     "replacement": []
     }
    ]
   },
@@ -348,15 +333,6 @@
    "departures": [
     {
      "database": "WoS",
-     "access_end_date": "2027-01-01",
-     "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
-     "replacement": [
-      "OpenAlex",
-      "Crossref"
-     ]
-    },
-    {
-     "database": "Scopus",
      "access_end_date": "2027-01-01",
      "source_url": "https://www.nwo.nl/en/news/dutch-research-council-nwo-cancels-subscriptions-to-web-of-science-and-scopus",
      "replacement": [
