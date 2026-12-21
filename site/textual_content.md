@@ -19,7 +19,7 @@ This website highlights the research institutions that have made that change.
 
 ### Who are you?
 
-We are Baptiste Lefeuvre and Maxence Larrieu, the [TSOSI team](https://tsosi.org). We had the idea in December 2026 and built a first version within a few weeks.
+We are Baptiste Lefeuvre and Maxence Larrieu, the [TSOSI team](https://tsosi.org). The idea originated in November 2026, and the first version of this website was published in December 2026.
 
 ### How can I add or correct an institution?
 
