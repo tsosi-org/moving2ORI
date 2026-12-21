@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
  "institutions": [
   {
@@ -98,25 +98,6 @@
      "replacement": [
       "OpenAlex",
       "OpenAIRE",
-      "Scopus"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "University of Twente",
-   "country": "NL",
-   "ror": "https://ror.org/006hf6230",
-   "lat": 52.21833,
-   "lon": 6.89583,
-   "logo": "https://tsosi.org/media/0904794e-bca0-4c47-bc53-efac6b6202b9/logo/UT_Logo_Black_NL_lustrum.png",
-   "tsosi": "https://tsosi.org/entities/T439282",
-   "departures": [
-    {
-     "database": "WoS",
-     "access_end_date": "2026-01-01",
-     "source_url": "https://www.utwente.nl/en/lisa-library-news/2025/11/622976/web-of-science-licence-will-end-on-31-december-2025",
-     "replacement": [
       "Scopus"
      ]
     }
@@ -303,44 +284,6 @@
    ]
   },
   {
-   "name": "West Virginia University",
-   "country": "US",
-   "ror": "https://ror.org/011vxgd24",
-   "lat": 39.62953,
-   "lon": -79.9559,
-   "logo": "https://tsosi.org/media/8507671c-2731-4cf0-b899-eec74b6e52ea/logo/West_Virginia_University_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T567249",
-   "departures": [
-    {
-     "database": "WoS",
-     "access_end_date": "2026-01-01",
-     "source_url": "https://library.wvu.edu/collections/2025/10/07/wvu-libraries-to-transition-to-scopus-on-january-1-2026-frequently-asked-questions",
-     "replacement": [
-      "Scopus"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "University at Buffalo",
-   "country": "US",
-   "ror": "https://ror.org/01y64my43",
-   "lat": 42.88645,
-   "lon": -78.87837,
-   "logo": "https://tsosi.org/media/5e4ae00e-fd90-434d-bf5a-105dcd32582a/logo/University_at_Buffalo_logo.svg",
-   "tsosi": "https://tsosi.org/entities/T373498",
-   "departures": [
-    {
-     "database": "Scopus",
-     "access_end_date": "2018-03-01",
-     "source_url": "https://library.buffalo.edu/news/stories/2018/02/scopus-cancellation.html",
-     "replacement": [
-      "Web of Science"
-     ]
-    }
-   ]
-  },
-  {
    "name": "Concordia University",
    "country": "CA",
    "ror": "https://ror.org/0420zvk78",
@@ -419,24 +362,6 @@
      "replacement": [
       "OpenAlex",
       "Crossref"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Rensselaer Polytechnic Institute",
-   "country": "US",
-   "ror": "https://ror.org/01rtyzb94",
-   "lat": 42.72841,
-   "lon": -73.69179,
-   "logo": null,
-   "departures": [
-    {
-     "database": "WoS",
-     "access_end_date": "2021-01-16",
-     "source_url": "https://library.rpi.edu/announcements/rensselaer-libraries-now-provides-access-scopus",
-     "replacement": [
-      "Scopus"
      ]
     }
    ]
