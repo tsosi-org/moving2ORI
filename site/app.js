@@ -365,7 +365,26 @@ fetch("textual_content.md", { cache: "no-cache" }) // no-cache: always ask the s
   })
   .catch((err) => console.error("textual_content.md could not be loaded", err));
 
-window.addEventListener("resize", () => updateTimeline(selectedKey));
+// Small white arrows inside the line under the tagline (same random spirit as the timeline)
+function drawNavArrows() {
+  const nav = document.querySelector(".tagline-line");
+  if (!nav) return;
+  nav.querySelectorAll(".nav-arrow").forEach((n) => n.remove());
+  const width = nav.clientWidth;
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, x = 12 + rand() * 20; x < width - 10; i++, x += 26 + rand() * 40) {
+    const a = document.createElement("span");
+    a.className = "nav-arrow";
+    a.style.left = `${x}px`;
+    a.style.transform = `rotate(${[-34, 22, -12, 38, -26, 10][i % 6]}deg)`;
+    nav.append(a);
+  }
+}
+drawNavArrows();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawNavArrows);
+
+window.addEventListener("resize", () => { drawNavArrows(); updateTimeline(selectedKey); });
 
 // Random order (Fisher-Yates)
 function shuffled(array) {

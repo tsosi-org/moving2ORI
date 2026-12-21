@@ -11,7 +11,7 @@ How to edit:
 
 Research institutions need to know what their researchers publish, and to compare themselves with similar institutions. For many years, only a few tools could do this. The best known are Web of Science (launched in 1997) and Scopus (launched in 2004). Both are commercial products: institutions pay a subscription to use them, and the data they contain cannot be shared publicly.
 
-In the early 2020s, a new generation of tools appeared. They were built in the spirit of open science: they are often run by non-profit organizations close to the research community, and anyone can access and reuse their data. As these tools matured, more and more institutions chose to end their subscriptions to Web of Science or Scopus. The [Barcelona Declaration on Open Research Information](https://barcelona-declaration.org/), launched in 2024, sums up this shift: "Openness of information about the conduct and communication of research must be the new norm."
+In the early 2020s, a new generation of tools appeared. They were built in the spirit of open science: they are often run by non-profit organizations, and anyone can access and reuse their data. As these tools matured, more and more institutions chose to end their traditional subscriptions and to invite their communities to use these open solutions. The [Barcelona Declaration on Open Research Information](https://barcelona-declaration.org/), launched in 2024, sums up this shift: "Openness of information about the conduct and communication of research must be the new norm."
 
 This website highlights the research institutions that have made that change.
 

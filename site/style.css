@@ -12,8 +12,8 @@
   --brand-tint: #FAEDCA; /* cream background */
   --brand-2: #F2C078;    /* second colour (sand) */
   --gradient: linear-gradient(90deg, #FE5D26, #F2C078); /* the line used across the site */
-  --series-1: #D9480F; /* Web of Science (deep orange, 3.7:1 on the map) */
-  --series-2: #1D5C7A; /* Scopus (petrol blue, 6.3:1 on the map) */
+  --series-1: #FE5D26; /* Web of Science (orange) */
+  --series-2: #946419; /* Scopus (bronze ochre: 4.9:1 on the map, darker than the orange so the two differ for colorblind people) */
   --series-3: linear-gradient(90deg, var(--series-1) 50%, var(--series-2) 50%); /* both: half and half */
   --ext-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E");
 }
@@ -61,6 +61,10 @@ a:hover { color: var(--brand); text-decoration-color: var(--brand); }
 .tagline { margin: 4px 0 0; color: var(--text-secondary); font-size: 1.08rem; line-height: 1.45; }
 
 @media (max-width: 800px) { .page-header h1 { font-size: 1.7rem; } }
+
+/* Thin gradient line under the tagline, with small white arrows inside (drawn by app.js) */
+.tagline-line { position: relative; height: 14px; margin-top: 10px; border-radius: 4px; background: var(--gradient); }
+.nav-arrow { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 12 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-4.5 0H4.5M1.3 -3.2L4.5 0L1.3 3.2'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
 
 .subtitle { margin: 0; max-width: 70ch; color: var(--text-secondary); line-height: 1.45; }
 .adoption { margin: 14px auto 0; max-width: 72ch; font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 650; line-height: 1.4; text-align: center; text-wrap: balance; }
