@@ -200,28 +200,29 @@ function selectInstitution(key) {
   }
 }
 
-// Timeline: starts two years before the earliest date of the data and ends in 2030.
-// One point per date; the more institutions share this date, the bigger the point.
+// Timeline: starts two years before the earliest year of the data and ends in 2030.
+// Dates are rounded to the year: one point per year, on the year mark; the more institutions, the bigger the point.
 const TL = { start: Date.UTC(2018, 0, 1), end: Date.UTC(2031, 0, 1) };
 const tlPercent = (iso) => ((Date.parse(iso) - TL.start) / (TL.end - TL.start)) * 100;
 
 function setupTimeline(list) {
   const track = $("tl-track");
   const axis = $("tl-axis");
-  const perDate = new Map(); // date -> Set of institution keys
+  const perYear = new Map(); // year -> Set of institution keys
   for (const u of list) {
     for (const d of u.departures) {
       if (!d.access_end_date) continue; // undated: no point
-      if (!perDate.has(d.access_end_date)) perDate.set(d.access_end_date, new Set());
-      perDate.get(d.access_end_date).add(keyOf(u));
+      const year = d.access_end_date.slice(0, 4);
+      if (!perYear.has(year)) perYear.set(year, new Set());
+      perYear.get(year).add(keyOf(u));
     }
   }
-  const firstYear = Math.min(...[...perDate.keys()].map((date) => Number(date.slice(0, 4))), 2030);
+  const firstYear = Math.min(...[...perYear.keys()].map(Number), 2030);
   const startYear = firstYear - 2;
   TL.start = Date.UTC(startYear, 0, 1);
 
-  // Year labels below the line: every 3 years
-  for (let year = startYear + 3; year <= 2030; year += 3) { // the first year is not labelled
+  // Year labels below the line: every year
+  for (let year = startYear; year <= 2030; year++) {
     const label = document.createElement("span");
     label.className = "tl-year";
     label.style.left = `${tlPercent(`${year}-01-01`)}%`;
@@ -233,7 +234,15 @@ function setupTimeline(list) {
     track.append(mark);
   }
 
-  for (const [date, keys] of perDate) {
+  // "Today" marker: dashed line across the timeline
+  const now = document.createElement("span");
+  now.className = "tl-today";
+  now.style.left = `${tlPercent(today)}%`;
+  now.innerHTML = "<span>Today</span>";
+  track.append(now);
+
+  for (const [year, keys] of perYear) {
+    const date = `${year}-01-01`;
     if (!(Date.parse(date) >= TL.start && Date.parse(date) < TL.end)) continue;
     const dot = document.createElement("span");
     dot.className = "tl-dot";
@@ -241,56 +250,12 @@ function setupTimeline(list) {
     dot.style.setProperty("--d", `${size}px`);
     dot.style.left = `${tlPercent(date)}%`;
     dot.style.zIndex = String(100 - size); // small points stay reachable on top of big ones
-    dot.dataset.date = date;
+    dot.dataset.date = year;
     dot.dataset.keys = [...keys].join(" ");
     dot.addEventListener("mouseenter", () => showTimelinePop(dot));
     dot.addEventListener("mouseleave", scheduleHidePop);
     dot.addEventListener("click", () => showTimelinePop(dot)); // touch screens
     track.append(dot);
-  }
-  drawTimelineArrows();
-}
-
-// Small white arrows in the menu bar, between the links (same random spirit as the timeline)
-function drawNavArrows() {
-  const nav = document.querySelector(".site-nav");
-  if (!nav) return;
-  nav.querySelectorAll(".nav-arrow").forEach((n) => n.remove());
-  const width = nav.clientWidth;
-  const navLeft = nav.getBoundingClientRect().left;
-  const blocked = [...nav.querySelectorAll("a")].map((a) => {
-    const r = a.getBoundingClientRect();
-    return [r.left - navLeft - 6, r.right - navLeft + 6];
-  });
-  let seed = 11;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0, x = 18 + rand() * 20; x < width - 14; i++, x += 26 + rand() * 40) {
-    if (blocked.some(([l, r]) => x > l && x < r)) continue;
-    const a = document.createElement("span");
-    a.className = "nav-arrow";
-    a.style.left = `${x}px`;
-    a.style.transform = `rotate(${[-34, 22, -12, 38, -26, 10][i % 6]}deg)`;
-    nav.append(a);
-  }
-}
-
-// Small white arrows spread along the line, never on a point or a year mark
-function drawTimelineArrows() {
-  const track = $("tl-track");
-  track.querySelectorAll(".tl-arrow").forEach((n) => n.remove());
-  const width = track.clientWidth;
-  if (!width) return;
-  const blocked = [...track.querySelectorAll(".tl-dot")].map((d) => [d.offsetLeft, parseFloat(d.style.getPropertyValue("--d")) / 2 + 9]);
-  track.querySelectorAll(".tl-yeartick").forEach((t) => blocked.push([t.offsetLeft, 8]));
-  let seed = 7; // fixed seed: the same random spacing at every redraw
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0, x = 16 + rand() * 40; x < width - 12; i++, x += 40 + rand() * 60) { // ~60% fewer arrows, uneven gaps
-    if (blocked.some(([cx, r]) => Math.abs(x - cx) < r)) continue;
-    const a = document.createElement("span");
-    a.className = "tl-arrow";
-    a.style.left = `${x}px`;
-    a.style.transform = `rotate(${[-34, 22, -12, 38, -26, 10][i % 6]}deg)`;
-    track.append(a);
   }
 }
 
@@ -313,7 +278,7 @@ function showTimelinePop(dot) {
   const box = document.createElement("div");
   box.className = "tl-pop-box";
   const head = document.createElement("p");
-  head.textContent = `${dot.dataset.date.slice(0, 7)} \u00b7 ${keys.length} institution${keys.length > 1 ? "s" : ""}`;
+  head.textContent = `${dot.dataset.date} - ${keys.length} institution${keys.length > 1 ? "s" : ""}`;
   box.append(head);
   for (const { key, name } of names) {
     const button = document.createElement("button");
@@ -337,7 +302,7 @@ function showTimelinePop(dot) {
   pop.style.top = `${rect.top - root.top}px`;
 }
 
-// Selected institution: its points are circled and its date (YYYY-MM) appears below the line
+// Selected institution: its points are circled and its year appears below the line
 function updateTimeline(key) {
   const root = $("timeline");
   const axis = $("tl-axis");
@@ -354,15 +319,15 @@ function updateTimeline(key) {
   let previous = -Infinity;
   let stacked = false;
   for (const date of [...dates].sort()) {
-    const px = (tlPercent(date) / 100) * width;
+    const px = (tlPercent(`${date}-01-01`) / 100) * width;
     const label = document.createElement("span");
     label.className = "tl-date";
     if (px - previous < 70) { // two labels would overlap: the second goes on a lower row
       label.classList.add("row2");
       stacked = true;
     } else previous = px;
-    label.style.left = `${tlPercent(date)}%`;
-    label.textContent = date.slice(0, 7);
+    label.style.left = `${tlPercent(`${date}-01-01`)}%`;
+    label.textContent = date;
     axis.append(label);
     xs.push(px);
   }
@@ -409,7 +374,7 @@ fetch("textual_content.md", { cache: "no-cache" }) // no-cache: always ask the s
   })
   .catch((err) => console.error("textual_content.md could not be loaded", err));
 
-// Menu (and the "add" box): animated scroll to the section. Done by hand (requestAnimationFrame) because the browser's own
+// "Add" box: animated scroll to the section. Done by hand (requestAnimationFrame) because the browser's own
 // smooth scrolling is turned off by some systems (e.g. Windows "Animation effects" off) and then jumps.
 let menuScrollFrame = null;
 function animateScrollTo(targetY, duration = 700) {
@@ -425,8 +390,8 @@ function animateScrollTo(targetY, duration = 700) {
   };
   menuScrollFrame = requestAnimationFrame(step);
 }
-// Same for the "Is your institution missing?" box, which leads to the "How to add your institution" section
-document.querySelectorAll('.site-nav a[href^="#"], #add-institution').forEach((a) => {
+// "Is your institution missing?" box: leads to the "How to add your institution" section
+document.querySelectorAll("#add-institution").forEach((a) => {
   a.addEventListener("click", (e) => {
     const target = document.getElementById(a.getAttribute("href").slice(1));
     if (!target) return;
@@ -439,9 +404,7 @@ document.querySelectorAll('.site-nav a[href^="#"], #add-institution').forEach((a
   });
 });
 
-drawNavArrows();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawNavArrows);
-window.addEventListener("resize", () => { drawNavArrows(); drawTimelineArrows(); updateTimeline(selectedKey); });
+window.addEventListener("resize", () => updateTimeline(selectedKey));
 
 // Random order (Fisher-Yates)
 function shuffled(array) {
@@ -477,6 +440,7 @@ function setupLogos(list) {
     li.append(btn);
     ul.append(li);
   }
+  ul.style.setProperty("--cols", Math.ceil((list.length + 1) / 2)); // two rows: the logos plus the "add" tile
   ul.hidden = false;
 }
 
