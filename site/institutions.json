@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
  "institutions": [
   {
@@ -338,6 +338,25 @@
      "replacement": [
       "OpenAlex",
       "Crossref"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "University of Twente",
+   "country": "NL",
+   "ror": "https://ror.org/006hf6230",
+   "lat": 52.21833,
+   "lon": 6.89583,
+   "logo": "https://tsosi.org/media/0904794e-bca0-4c47-bc53-efac6b6202b9/logo/UT_Logo_Black_NL_lustrum.png",
+   "tsosi": "https://tsosi.org/entities/T439282",
+   "departures": [
+    {
+     "database": "WoS",
+     "access_end_date": "2026-01-01",
+     "source_url": "https://www.utwente.nl/en/lisa-library-news/2025/11/622976/web-of-science-licence-will-end-on-31-december-2025",
+     "replacement": [
+      "Scopus"
      ]
     }
    ]
